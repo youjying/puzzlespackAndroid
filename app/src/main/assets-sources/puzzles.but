@@ -3730,6 +3730,16 @@ You can also use the cursor keys to move a cursor (a blue outline)
 between the tubes. Pressing the return key or the space bar picks up
 or pours, just like clicking.
 
+The \q{Solve} menu option doesn't just show you the answer: it
+highlights the next pour in green, with an arrow pointing out of the
+tube to pour from and an arrow pointing into the tube to pour into,
+and the status bar spells it out. Make that pour and the next one is
+highlighted, until the puzzle is solved. If you make a different pour,
+the hints stop; choose \q{Solve} again to get new ones from wherever
+you are. If you have reached a position that can no longer be solved,
+\q{Solve} goes back to the start of the puzzle and shows the hints
+from there.
+
 (All the actions described in \k{common-actions} are also available.)
 
 \H{decant-parameters} \I{parameters, for Decant}Decant parameters

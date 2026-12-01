@@ -81,6 +81,7 @@ enum {
     COL_OUTLINE,
     COL_SELECTED,
     COL_CURSOR,
+    COL_HINT,
     COL_HIDDEN,
     COL_HIDDEN_TEXT,
     COL_DOT_OUTLINE,
@@ -114,6 +115,16 @@ struct decant_shared {
     bool par_exact;                   /* par is a proven minimum */
 };
 
+/*
+ * A solution from Solve, shown one pour at a time as a hint. Shared
+ * between the states that are following it.
+ */
+struct decant_soln {
+    int refcount;
+    int nmoves;
+    int *moves;                       /* source, destination pairs */
+};
+
 struct game_state {
     int ncolours, ntubes, cap;
     bool hidden;
@@ -127,6 +138,10 @@ struct game_state {
     int moves;
     bool completed, cheated;
     struct decant_shared *sh;
+    /* Solve's solution, if the player is still following it, and the
+     * index of the next pour in it. */
+    struct decant_soln *soln;
+    int solnpos;
 };
 
 static game_params *default_params(void)
@@ -142,13 +157,28 @@ static game_params *default_params(void)
     return ret;
 }
 
+/*
+ * Each preset size gets a submenu offering every difficulty level.
+ * Sizes with one spare tube are the tightest; tall tubes (5 dots) give
+ * longer runs to manage; hidden dots is the luck-based variant.
+ */
 static const struct {
-    int ntubes, ncolours;
-    int diffs[4];
+    int ntubes, ncolours, cap;
+    bool hidden;
 } decant_presets[] = {
-    { 6, 5, { DIFF_NORMAL, DIFF_MEDIUM, DIFF_HARD, DIFF_EXTREME } },
-    { 8, 6, { DIFF_EASY, DIFF_MEDIUM, DIFF_HARD, -1 } },
-    { 12, 11, { DIFF_HARD, DIFF_EXTREME, DIFF_IMPOSSIBLE, -1 } },
+    { 5, 3, 4, false },
+    { 6, 4, 4, false },
+    { 6, 5, 4, false },
+    { 8, 6, 4, false },
+    { 9, 7, 4, false },
+    { 11, 9, 4, false },
+    { 12, 10, 4, false },
+    { 12, 11, 4, false },
+    { 14, 12, 4, false },
+    { 7, 5, 5, false },
+    { 10, 8, 5, false },
+    { 8, 6, 4, true },
+    { 12, 10, 4, true },
 };
 
 static struct preset_menu *game_preset_menu(void)
@@ -159,20 +189,23 @@ static struct preset_menu *game_preset_menu(void)
     for (i = 0; i < lenof(decant_presets); i++) {
         char buf[80];
         struct preset_menu *sub;
+        int n;
 
-        sprintf(buf, "%d tubes, %d colours",
-                decant_presets[i].ntubes, decant_presets[i].ncolours);
+        n = sprintf(buf, "%d tubes, %d colours",
+                    decant_presets[i].ntubes, decant_presets[i].ncolours);
+        if (decant_presets[i].cap != 4)
+            n += sprintf(buf + n, ", %d dots each", decant_presets[i].cap);
+        if (decant_presets[i].hidden)
+            sprintf(buf + n, ", hidden dots");
         sub = preset_menu_add_submenu(menu, dupstr(buf));
-        for (j = 0; j < lenof(decant_presets[i].diffs); j++) {
-            game_params *p;
-            if (decant_presets[i].diffs[j] < 0)
-                break;
-            p = default_params();
+        for (j = 0; j < DIFFCOUNT; j++) {
+            game_params *p = default_params();
             p->ntubes = decant_presets[i].ntubes;
             p->ncolours = decant_presets[i].ncolours;
-            p->diff = decant_presets[i].diffs[j];
-            preset_menu_add_preset(sub, dupstr(decant_diffnames[p->diff]),
-                                   p);
+            p->cap = decant_presets[i].cap;
+            p->hidden = decant_presets[i].hidden;
+            p->diff = j;
+            preset_menu_add_preset(sub, dupstr(decant_diffnames[j]), p);
         }
     }
     return menu;
@@ -1043,6 +1076,8 @@ static game_state *new_game(midend *me, const game_params *params,
     memset(state->tubes, 0, n);
     state->moves = 0;
     state->completed = state->cheated = false;
+    state->soln = NULL;
+    state->solnpos = 0;
 
     for (; *p && *p != ':'; p++) {
         if (*p == ',') {
@@ -1086,8 +1121,20 @@ static game_state *dup_game(const game_state *state)
     ret->nhidden = snewn(state->ntubes, unsigned char);
     memcpy(ret->nhidden, state->nhidden, state->ntubes);
     ret->sh->refcount++;
+    if (ret->soln)
+        ret->soln->refcount++;
 
     return ret;
+}
+
+static void soln_drop(game_state *state)
+{
+    if (state->soln && --state->soln->refcount <= 0) {
+        sfree(state->soln->moves);
+        sfree(state->soln);
+    }
+    state->soln = NULL;
+    state->solnpos = 0;
 }
 
 static void free_game(game_state *state)
@@ -1096,6 +1143,7 @@ static void free_game(game_state *state)
         sfree(state->sh->init);
         sfree(state->sh);
     }
+    soln_drop(state);
     sfree(state->tubes);
     sfree(state->nhidden);
     sfree(state);
@@ -1314,6 +1362,8 @@ struct game_drawstate {
 #define F_SELECTED 1
 #define F_CURSOR 2
 #define F_FLASH 4
+#define F_HINT_FROM 8
+#define F_HINT_TO 16
 
 static void cell_origin(int ts, int ntubes, int cap, int t, int *x, int *y)
 {
@@ -1463,24 +1513,71 @@ static game_state *execute_move(const game_state *state, const char *move)
         if (sscanf(move + 1, "%d,%d%n", &s, &d, &n) != 2 || move[1 + n] ||
             !apply_pour(ret, s, d))
             goto bad;
+        /* Following the hint advances it; any other pour abandons it. */
+        if (ret->soln) {
+            int *m = ret->soln->moves + 2 * ret->solnpos;
+            if (ret->solnpos < ret->soln->nmoves && m[0] == s && m[1] == d) {
+                if (++ret->solnpos >= ret->soln->nmoves)
+                    soln_drop(ret);
+            } else {
+                soln_drop(ret);
+            }
+        }
     } else if (move[0] == 'S') {
+        /*
+         * "S[R];s,d;s,d...": a solution to show as hints, from the
+         * current position or (with R) from the start, which it first
+         * resets to. The pours are checked here but not made.
+         */
         const char *p = move + 1;
+        unsigned char *g = snewn(dm.keylen, unsigned char);
+        struct decant_soln *sol = snew(struct decant_soln);
+        int count = 0;
+
+        for (n = 0; move[n]; n++)
+            if (move[n] == ';')
+                count++;
+        sol->moves = snewn(2 * count + 2, int);
+        sol->nmoves = 0;
+        sol->refcount = 1;
+
         if (*p == 'R') {
             memcpy(ret->tubes, state->sh->init, dm.keylen);
             for (s = 0; s < ret->ntubes; s++) {
                 int len = state_tube_len(ret, s);
                 ret->nhidden[s] = (ret->hidden && len > 0) ? len - 1 : 0;
             }
+            ret->completed = false;
             p++;
         }
+        memcpy(g, ret->tubes, dm.keylen);
         while (*p == ';') {
+            int amount;
             if (sscanf(p + 1, "%d,%d%n", &s, &d, &n) != 2 ||
-                !apply_pour(ret, s, d))
-                goto bad;
+                s < 0 || s >= dm.ntubes || d < 0 || d >= dm.ntubes ||
+                !(amount = pour_amount(&dm, g, s, d, false)))
+                break;
+            do_pour(&dm, g, s, d, amount);
+            sol->moves[2 * sol->nmoves] = s;
+            sol->moves[2 * sol->nmoves + 1] = d;
+            sol->nmoves++;
             p += 1 + n;
         }
-        if (*p)
+        sfree(g);
+        if (*p) {
+            sfree(sol->moves);
+            sfree(sol);
             goto bad;
+        }
+        soln_drop(ret);
+        if (sol->nmoves > 0) {
+            ret->soln = sol;
+            ret->solnpos = 0;
+        } else {
+            sfree(sol->moves);
+            sfree(sol);
+        }
+        /* The hints give everything away, so stop hiding dots. */
         memset(ret->nhidden, 0, ret->ntubes);
         ret->cheated = true;
     } else {
@@ -1550,8 +1647,14 @@ static float *game_colours(frontend *fe, int *ncolours)
         ret[COL_HIDDEN * 3 + i] = 0.55F;
         ret[COL_HIDDEN_TEXT * 3 + i] = 1.0F;
         ret[COL_DOT_OUTLINE * 3 + i] = 0.2F;
-        ret[COL_FLASH * 3 + i] = 1.0F;
     }
+    /* The tubes are nearly white already, so flash them gold. */
+    ret[COL_FLASH * 3 + 0] = 1.0F;
+    ret[COL_FLASH * 3 + 1] = 0.82F;
+    ret[COL_FLASH * 3 + 2] = 0.2F;
+    ret[COL_HINT * 3 + 0] = 0.1F;
+    ret[COL_HINT * 3 + 1] = 0.75F;
+    ret[COL_HINT * 3 + 2] = 0.25F;
     ret[COL_SELECTED * 3 + 0] = 1.0F;
     ret[COL_SELECTED * 3 + 1] = 0.75F;
     ret[COL_SELECTED * 3 + 2] = 0.0F;
@@ -1627,19 +1730,39 @@ static void draw_tube(drawing *dr, game_drawstate *ds, int t,
     }
     coords[np++] = rx;
     coords[np++] = ty;
-    if (flags & F_SELECTED) {
+    if (flags & (F_SELECTED | F_HINT_FROM | F_HINT_TO)) {
         /* A halo: the same outline pushed outwards a few pixels. */
         int hcoords[2 * 16], k, hw = max(2, ts / 12), mid = (lx + rx) / 2;
+        int hcol = (flags & F_SELECTED) ? COL_SELECTED : COL_HINT;
         for (k = 0; k < np; k += 2) {
             hcoords[k] = coords[k] + (coords[k] < mid ? -hw :
                                       coords[k] > mid ? hw : 0);
             hcoords[k + 1] = coords[k + 1] +
                 (k == 0 || k == np - 2 ? -hw : hw);
         }
-        draw_polygon(dr, hcoords, np / 2, COL_SELECTED, COL_SELECTED);
+        draw_polygon(dr, hcoords, np / 2, hcol, hcol);
     }
     draw_polygon(dr, coords, np / 2, (flags & F_FLASH) ? COL_FLASH : COL_TUBE,
                  COL_OUTLINE);
+
+    /*
+     * Hint arrows above the tube mouth: pointing up out of the tube to
+     * pour from, and down into the tube to pour into.
+     */
+    if (flags & (F_HINT_FROM | F_HINT_TO)) {
+        int ax[6], cx = x0 + ts / 2, top = y0 + ts / 10, bot = ty - ts / 10;
+        int hw2 = ts / 4;
+        if (flags & F_HINT_TO) {
+            ax[0] = cx - hw2; ax[1] = top;
+            ax[2] = cx + hw2; ax[3] = top;
+            ax[4] = cx;       ax[5] = bot;
+        } else {
+            ax[0] = cx - hw2; ax[1] = bot;
+            ax[2] = cx + hw2; ax[3] = bot;
+            ax[4] = cx;       ax[5] = top;
+        }
+        draw_polygon(dr, ax, 3, COL_HINT, COL_OUTLINE);
+    }
 
     /* The dots, bottom first; the lifted run is drawn raised. */
     {
@@ -1700,6 +1823,13 @@ static void game_redraw(drawing *dr, game_drawstate *ds,
             app[MAXCAP + 1] |= F_CURSOR;
         if (flash)
             app[MAXCAP + 1] |= F_FLASH;
+        if (state->soln && !state->completed) {
+            const int *m = state->soln->moves + 2 * state->solnpos;
+            if (m[0] == t)
+                app[MAXCAP + 1] |= F_HINT_FROM;
+            if (m[1] == t)
+                app[MAXCAP + 1] |= F_HINT_TO;
+        }
 
         if (!ds->started || memcmp(app, ds->app + t * APPSIZE, APPSIZE)) {
             draw_tube(dr, ds, t, app);
@@ -1709,7 +1839,12 @@ static void game_redraw(drawing *dr, game_drawstate *ds,
     ds->started = true;
 
     if (state->completed && state->cheated)
-        sprintf(buf, "Auto-solved.");
+        sprintf(buf, "Solved with help in %d moves.", state->moves);
+    else if (state->soln)
+        sprintf(buf, "Hint: pour tube %d into tube %d (%d to go)",
+                state->soln->moves[2 * state->solnpos] + 1,
+                state->soln->moves[2 * state->solnpos + 1] + 1,
+                state->soln->nmoves - state->solnpos);
     else if (state->completed && state->sh->par >= 0)
         sprintf(buf, "%s in %d moves (par %d).",
                 state->moves <= state->sh->par ? "PERFECT! Solved" : "Solved",
@@ -1739,7 +1874,7 @@ static float game_flash_length(const game_state *oldstate,
                                const game_state *newstate, int dir,
                                game_ui *ui)
 {
-    if (!oldstate->completed && newstate->completed && !newstate->cheated)
+    if (!oldstate->completed && newstate->completed)
         return FLASH_TIME;
     return 0.0F;
 }
@@ -1830,10 +1965,13 @@ int main(int argc, char **argv)
     const char *err;
     char *id = NULL, *desc;
     int gen = 0;
+    bool follow = false;
 
     while (--argc > 0) {
         char *arg = *++argv;
-        if (!strcmp(arg, "-g") && argc > 1) {
+        if (!strcmp(arg, "-t")) {
+            follow = true;
+        } else if (!strcmp(arg, "-g") && argc > 1) {
             gen = atoi(*++argv);
             argc--;
         } else if (*arg == '-') {
@@ -1899,6 +2037,25 @@ int main(int argc, char **argv)
         move = solve_game(s, s, NULL, &err);
         if (!move) {
             printf("%s\n", err);
+        } else if (follow) {
+            /* Play the hinted pours through execute_move, as a player
+             * following them would, and check that this wins. */
+            game_state *t = execute_move(s, move), *u;
+            int steps = 0;
+            while (t && t->soln) {
+                char buf[40];
+                sprintf(buf, "M%d,%d", t->soln->moves[2 * t->solnpos],
+                        t->soln->moves[2 * t->solnpos + 1]);
+                u = execute_move(t, buf);
+                free_game(t);
+                t = u;
+                steps++;
+            }
+            printf("%s after following %d hints\n",
+                   t && t->completed ? "solved" : "NOT SOLVED", steps);
+            if (t)
+                free_game(t);
+            sfree(move);
         } else {
             printf("%s\n", move);
             sfree(move);
