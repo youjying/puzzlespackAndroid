@@ -70,6 +70,9 @@ android {
 
     buildTypes {
         debug {
+            // A separate app ID, so a debug build installs alongside the
+            // Play Store release instead of clashing with its signature.
+            applicationIdSuffix = ".dev"
             versionNameSuffix = "-DEBUG-${idForSimon()}"
             ndk {
                 isDebuggable = true
