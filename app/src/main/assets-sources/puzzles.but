@@ -3691,6 +3691,87 @@ These parameters are available from the \q{Custom...} option on the
 eliminate unnecessary clues on the board. This slows down generation,
 so it's not recommended for boards larger than, say, 30\times\.30.
 
+\C{decant} \i{Decant}
+
+\cfg{winhelp-topic}{games.decant}
+
+You are given a row of tubes. Most of them are filled with a jumbled
+stack of coloured dots, and one or two are empty. Your aim is to sort
+the dots so that every tube is either empty or full of dots of a single
+colour.
+
+In each move you pour from one tube into another. Everything on top of
+the source tube that is the same colour moves together, as many dots as
+will fit. You can only pour into a tube that is empty, or whose top dot
+is the same colour as the dots you are pouring.
+
+Every puzzle Decant generates can be solved. Before giving it to you,
+Decant finds the shortest possible solution, and shows its length in
+the status bar as the \q{par}. Solving the puzzle in that many moves
+counts as a perfect solve.
+
+It is possible to get stuck: some moves lead to positions from which
+the puzzle can no longer be finished. Use Undo to back out of them.
+
+This style of puzzle is widely known as \q{water sort} or \q{ball
+sort}.
+
+\H{decant-controls} \I{controls, for Decant}Decant controls
+
+Click on a tube to pick up its top run of dots, which is lifted out of
+the tube and the tube outlined. Then click on another tube to pour
+them into it. Click the same tube again to put the dots back down. If
+you click a tube you can't pour into, that tube is picked up instead.
+
+You can also drag from one tube to another to pour in a single
+movement.
+
+You can also use the cursor keys to move a cursor (a blue outline)
+between the tubes. Pressing the return key or the space bar picks up
+or pours, just like clicking.
+
+(All the actions described in \k{common-actions} are also available.)
+
+\H{decant-parameters} \I{parameters, for Decant}Decant parameters
+
+These parameters are available from the \q{Custom...} option on the
+\q{Type} menu.
+
+\dt \e{Colours}
+
+\dd Number of different colours of dot, from 2 to 12. There are as
+many dots of each colour as a tube holds.
+
+\dt \e{Tubes}
+
+\dd Total number of tubes, which must be more than the number of
+colours. The tubes beyond the number of colours start empty. With only
+one spare tube, solvable puzzles are rare and all of them are tough;
+with two or more, there is much more room for manoeuvre.
+
+\dt \e{Dots per tube}
+
+\dd How many dots each tube holds, from 2 to 8.
+
+\dt \e{Hidden dots (needs luck)}
+
+\dd If this is set, every dot below the top of its tube is hidden
+until the dots above it have been poured away. This is a different
+kind of game: you can't always know which move is right, so you may
+need to guess, and the puzzle is no longer guaranteed solvable by
+reasoning alone (although it is always solvable).
+
+\dt \e{Difficulty}
+
+\dd Controls how easy it is to go wrong. Decant measures a puzzle's
+difficulty by playing through it and counting the positions where
+some of the available moves lead to a dead end, giving extra weight
+to long runs of such positions in a row. Positions with only one
+sensible move don't count. Since the number of spare tubes makes so
+much difference, difficulty is relative to the size of the puzzle: a
+Hard puzzle with two spare tubes may be easier than an Easy one with
+one.
+
 \A{licence} \I{MIT licence}\ii{Licence}
 
 This software is \i{copyright} 2004-2024 Simon Tatham.

@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
+"http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=US-ASCII">
+<title>Decant</title>
+<link rel="previous" href="mosaic.html">
+<link rel="ToC" href="index.html">
+<link rel="up" href="index.html">
+<link rel="index" href="docindex.html">
+<link rel="next" href="licence.html">
+<style type="text/css">body { word-wrap: break-word; } body.night { color: #dddddd; background: #000000; } body.night a:link { color: #8888ff; } body.night a:visited { color: #cc88ff; }</style></head>
+<body>
+<p><a href="mosaic.html">Previous</a> | <a href="index.html">Contents</a> | <a href="docindex.html">Index</a> | <a href="licence.html">Next</a></p>
+<h1><a name="C43"></a>Chapter 43: <a name="i0"></a>Decant</h1>
+<p>
+You are given a row of tubes. Most of them are filled with a jumbled stack of coloured dots, and one or two are empty. Your aim is to sort the dots so that every tube is either empty or full of dots of a single colour.
+</p>
+<p>
+In each move you pour from one tube into another. Everything on top of the source tube that is the same colour moves together, as many dots as will fit. You can only pour into a tube that is empty, or whose top dot is the same colour as the dots you are pouring.
+</p>
+<p>
+Every puzzle Decant generates can be solved. Before giving it to you, Decant finds the shortest possible solution, and shows its length in the status bar as the &#8216;par&#8217;. Solving the puzzle in that many moves counts as a perfect solve.
+</p>
+<p>
+It is possible to get stuck: some moves lead to positions from which the puzzle can no longer be finished. Use Undo to back out of them.
+</p>
+<p>
+This style of puzzle is widely known as &#8216;water sort&#8217; or &#8216;ball sort&#8217;.
+</p>
+<h2><a name="S43.1"></a>43.1 <a name="i1"></a>Decant controls</h2>
+<p>
+Click on a tube to pick up its top run of dots, which is lifted out of the tube and the tube outlined. Then click on another tube to pour them into it. Click the same tube again to put the dots back down. If you click a tube you can't pour into, that tube is picked up instead.
+</p>
+<p>
+You can also drag from one tube to another to pour in a single movement.
+</p>
+<p>
+You can also use the cursor keys to move a cursor (a blue outline) between the tubes. Pressing the return key or the space bar picks up or pours, just like clicking.
+</p>
+<p>
+(All the actions described in <a href="common.html#S2.1">section 2.1</a> are also available.)
+</p>
+<h2><a name="S43.2"></a>43.2 <a name="i2"></a>Decant parameters</h2>
+<p>
+These parameters are available from the &#8216;Custom...&#8217; option on the &#8216;Type&#8217; menu.
+</p>
+<dl><dt>
+<em>Colours</em>
+</dt>
+<dd>
+Number of different colours of dot, from 2 to 12. There are as many dots of each colour as a tube holds.
+</dd>
+<dt>
+<em>Tubes</em>
+</dt>
+<dd>
+Total number of tubes, which must be more than the number of colours. The tubes beyond the number of colours start empty. With only one spare tube, solvable puzzles are rare and all of them are tough; with two or more, there is much more room for manoeuvre.
+</dd>
+<dt>
+<em>Dots per tube</em>
+</dt>
+<dd>
+How many dots each tube holds, from 2 to 8.
+</dd>
+<dt>
+<em>Hidden dots (needs luck)</em>
+</dt>
+<dd>
+If this is set, every dot below the top of its tube is hidden until the dots above it have been poured away. This is a different kind of game: you can't always know which move is right, so you may need to guess, and the puzzle is no longer guaranteed solvable by reasoning alone (although it is always solvable).
+</dd>
+<dt>
+<em>Difficulty</em>
+</dt>
+<dd>
+Controls how easy it is to go wrong. Decant measures a puzzle's difficulty by playing through it and counting the positions where some of the available moves lead to a dead end, giving extra weight to long runs of such positions in a row. Positions with only one sensible move don't count. Since the number of spare tubes makes so much difference, difficulty is relative to the size of the puzzle: a Hard puzzle with two spare tubes may be easier than an Easy one with one.
+</dd>
+</dl>
+
+<hr><address></address></body>
+</html>

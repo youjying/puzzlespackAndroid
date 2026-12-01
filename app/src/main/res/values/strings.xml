@@ -162,6 +162,7 @@ Version %s"</string>
     <string name="desc_blackbox">Locate the balls inside the box by firing lasers and observing how they are deflected or absorbed.</string>
     <string name="desc_bridges">Connect the islands with the given bridge counts so no bridges are crossing.</string>
     <string name="desc_cube">Roll the cube to collect all the paint.</string>
+    <string name="desc_decant">Pour dots between tubes until each tube holds a single colour. You can pour onto the same colour or into an empty tube.</string>
     <string name="desc_dominosa">Pair the numbers to form a complete and distinct set of dominoes.</string>
     <string name="desc_fifteen">Slide tiles around to form a grid in numerical order.</string>
     <string name="desc_filling">Number the squares to form regions with the same number, which is also the size of the region.</string>

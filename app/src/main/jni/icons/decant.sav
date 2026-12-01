@@ -1,0 +1,13 @@
+SAVEFILE:41:Simon Tatham's Portable Puzzle Collection
+VERSION :1:1
+GAME    :6:Decant
+PARAMS  :8:c6t8k4dm
+CPARAMS :8:c6t8k4dm
+SEED    :15:483920175562301
+DESC    :34:fbad,eccc,bbdd,fabd,feef,aeca,,:15
+NSTATES :1:5
+STATEPOS:1:5
+MOVE    :4:M1,6
+MOVE    :4:M2,7
+MOVE    :4:M0,7
+MOVE    :4:M3,7

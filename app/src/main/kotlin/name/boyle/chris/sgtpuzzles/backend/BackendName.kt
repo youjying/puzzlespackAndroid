@@ -60,7 +60,8 @@ sealed class BackendName(
             CUBE, FIFTEEN, FILLING, MOSAIC, NET, TWIDDLE -> UNMODIFIED
 
             // For games where a drag can be canceled by going off-screen, do that.
-            GALAXIES, MAP, MINES, PATTERN, PEGS, RECT, TENTS, TRACKS, UNTANGLE -> REVERT_OFF_SCREEN
+            DECANT, GALAXIES, MAP, MINES, PATTERN, PEGS, RECT, TENTS, TRACKS, UNTANGLE ->
+                REVERT_OFF_SCREEN
 
             // For games where dragging something off the board would be harmful, revert by
             // dragging back to the start of the drag instead.

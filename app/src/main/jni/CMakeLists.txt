@@ -35,6 +35,12 @@ puzzle(cube
   DESCRIPTION "Rolling cube puzzle"
   OBJECTIVE "Pick up all the blue squares by rolling the cube over them.")
 
+puzzle(decant
+  DISPLAYNAME "Decant"
+  DESCRIPTION "Colour-sorting puzzle"
+  OBJECTIVE "Pour the coloured dots between tubes until each tube holds \
+only one colour.")
+
 puzzle(dominosa
   DISPLAYNAME "Dominosa"
   DESCRIPTION "Domino tiling puzzle"
