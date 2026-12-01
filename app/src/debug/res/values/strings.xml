@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Debug builds install alongside the release (see applicationIdSuffix),
+         so give them a name that tells the two apart. -->
+    <string name="app_name" translatable="false">Puzzles (dev)</string>
+</resources>
