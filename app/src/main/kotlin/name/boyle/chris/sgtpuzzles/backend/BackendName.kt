@@ -61,7 +61,8 @@ sealed class BackendName(
             // direction they want to move, it's better to have a move happen towards where they
             // started, so they learn, than to have nothing happen.
             // Also for games where a drag can't be canceled at all.
-            BRICKS, CLUSTERS, CUBE, FIFTEEN, FILLING, FLOW, MOSAIC, NET, STICKS, TWIDDLE, WALLS ->
+            BRICKS, CLUSTERS, CUBE, FIFTEEN, FILLING, FLOW, MOSAIC, NET, STICKS, SUDOKUPAD, TWIDDLE,
+            WALLS ->
                 UNMODIFIED
 
             // For games where a drag can be canceled by going off-screen, do that.

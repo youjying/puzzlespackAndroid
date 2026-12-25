@@ -38,6 +38,7 @@ import name.boyle.chris.sgtpuzzles.backend.LIGHTUP
 import name.boyle.chris.sgtpuzzles.backend.NET
 import name.boyle.chris.sgtpuzzles.backend.SIGNPOST
 import name.boyle.chris.sgtpuzzles.backend.SOLO
+import name.boyle.chris.sgtpuzzles.backend.SUDOKUPAD
 import name.boyle.chris.sgtpuzzles.backend.TOWERS
 import name.boyle.chris.sgtpuzzles.config.PrefsConstants.CHOOSER_STYLE_KEY
 import name.boyle.chris.sgtpuzzles.config.PrefsConstants.SAVED_BACKEND
@@ -45,6 +46,7 @@ import name.boyle.chris.sgtpuzzles.config.PrefsConstants.STATE_PREFS_NAME
 import name.boyle.chris.sgtpuzzles.databinding.ChooserBinding
 import name.boyle.chris.sgtpuzzles.databinding.ListItemBinding
 import name.boyle.chris.sgtpuzzles.launch.GameGenerator.Companion.executableIsMissing
+import name.boyle.chris.sgtpuzzles.sudokupad.SudokuPadActivity
 import kotlin.math.floor
 import kotlin.math.roundToInt
 
@@ -145,7 +147,9 @@ class GameChooser : ActivityWithLoadButton(), OnSharedPreferenceChangeListener {
                 with (root) {
                     ignoreTouchAfterResume()
                     setOnClickListener {
-                        startActivity(Intent(this@GameChooser, GamePlay::class.java).apply {
+                        if (backend === SUDOKUPAD) {
+                            startActivity(Intent(this@GameChooser, SudokuPadActivity::class.java))
+                        } else startActivity(Intent(this@GameChooser, GamePlay::class.java).apply {
                             data = Uri.fromParts(GamePlay.OUR_SCHEME, backend.toString(), null)
                         })
                     }

@@ -216,6 +216,7 @@ Version %s"</string>
     <string name="desc_stellar">Place one star and one cloud in every row and column so that the planets are lit as shown.</string>
     <string name="desc_sticks">Draw a horizontal or vertical line through every white square. A number on white is the length of its line, and a number on black is how many lines end there.</string>
     <string name="desc_subsets">Place every set of letters exactly once. A horseshoe between two squares means the set on its closed side is contained in the other.</string>
+    <string name="desc_sudokupad">Sudoku with extra rules: a list of puzzles by many authors, any link from sudokupad.app, or new ones made here.</string>
     <string name="desc_undead_plus">Undead with more difficulty levels, optional missing clues, and a count of the monsters you have placed.</string>
     <string name="desc_unequal_plus">Unequal with an extra Dots mode: a black dot means one number is double the other, a white dot means they differ by 1.</string>
     <string name="desc_walls">Find a path through the maze that enters by one opening, visits every square once and leaves by another.</string>
@@ -261,6 +262,48 @@ Version %s"</string>
     <string name="toast_no_arrows_clusters">Long press to make a square red</string>
     <string name="toast_no_arrows_flow">Long press to mark white squares</string>
     <string name="toast_no_arrows_subsets">Long press to rule out a letter</string>
+    <string name="toast_no_arrows_sudokupad">Drag to select several squares; long press to add one more</string>
+    <string name="sudokupad_puzzles">SudokuPad puzzles</string>
+    <string name="sudokupad_list">Puzzle list…</string>
+    <string name="sudokupad_search">Search, or paste a link</string>
+    <string name="sudokupad_open_link">Open this link</string>
+    <string name="sudokupad_no_link">There is no link to a puzzle there</string>
+    <string name="sudokupad_cannot_open">Can\'t open the puzzle: %s</string>
+    <string name="sudokupad_continue">Continue</string>
+    <string name="sudokupad_generate">Make a new one</string>
+    <string name="sudokupad_empty">This copy of the app has no list of puzzles, but you can open links from sudokupad.app: paste one above, or share it to this app.</string>
+    <string name="sudokupad_rules">Rules</string>
+    <string name="sudokupad_rules_title">Must have these rules</string>
+    <string name="sudokupad_most_common">Most common</string>
+    <string name="sudokupad_by_name">A to Z</string>
+    <string name="sudokupad_clear">Clear</string>
+    <string name="sudokupad_difficulty">Difficulty</string>
+    <string name="sudokupad_estimate">(author\'s estimate)</string>
+    <string name="sudokupad_any_progress">Played or not</string>
+    <string name="sudokupad_new">Not played</string>
+    <string name="sudokupad_started">Started</string>
+    <string name="sudokupad_solved">Solved</string>
+    <string name="sudokupad_checkable">Rules fully understood</string>
+    <string name="sudokupad_has_video">Has a video</string>
+    <string name="sudokupad_sort_popular">Most solved</string>
+    <string name="sudokupad_sort_rating">Best rated</string>
+    <string name="sudokupad_sort_newest">Newest</string>
+    <string name="sudokupad_sort_easiest">Easiest</string>
+    <string name="sudokupad_sort_hardest">Hardest</string>
+    <string name="sudokupad_sort_title">Title</string>
+    <string name="sudokupad_more">More about this puzzle</string>
+    <string name="sudokupad_play">Play</string>
+    <string name="sudokupad_watch">Watch the video (%s)</string>
+    <string name="sudokupad_forget_progress">Start again from the beginning</string>
+    <string name="sudokupad_forget_link">Remove from the list</string>
+    <plurals name="sudokupad_count">
+        <item quantity="one">%d puzzle</item>
+        <item quantity="other">%d puzzles</item>
+    </plurals>
+    <plurals name="sudokupad_solves">
+        <item quantity="one">%d solve</item>
+        <item quantity="other">%d solves</item>
+    </plurals>
     <!-- Everything below here is from C -->
     <!-- Difficulties for most games, in order: -->
     <string name="XxX_X" formatted="false">%dx%d %s</string>

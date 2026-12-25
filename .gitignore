@@ -190,3 +190,6 @@ include/
 /unfinished/sokoban
 /unfinished/*.exe
 /*.desktop
+
+# Other people's puzzles: see ci/android.ps1 in the desktop repository
+/app/src/debug/assets/sudokupad/

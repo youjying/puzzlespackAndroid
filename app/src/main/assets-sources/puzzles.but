@@ -4653,6 +4653,159 @@ These parameters are available from the \q{Custom...} option on the
 \dd Controls the difficulty of the generated puzzle. Higher
 difficulties require more complex reasoning.
 
+\C{sudokupad} \i{SudokuPad}
+
+\cfg{winhelp-topic}{games.sudokupad}
+
+This plays Sudoku variants that were made for the web site
+\W{https://sudokupad.app/}\cw{sudokupad.app}, and other puzzles there that
+are solved by writing digits in a grid. Every puzzle has its own rules,
+which are shown before you start.
+
+It can also make new puzzles, with a choice of the most common extra
+rules.
+
+\H{sudokupad-import} \i{Opening a SudokuPad puzzle}
+
+A puzzle is a long string of letters and digits that begins with
+\q{scl}, \q{ctc}, \q{fpuz} or \q{fpuzzles}. To play one, paste it into
+the \q{Specific} box on the \q{Game} menu. If the link to a puzzle is
+long, the string is the part of it after the name of the site. If the
+link is short, such as \cw{https://sudokupad.app/abcde}, then the string
+is what the site sends for
+\cw{https://sudokupad.app/api/puzzle/abcde}.
+
+The Android app has a list to choose puzzles from, which also opens links:
+paste one into its search box, or share one to the app from a web browser
+or a video's page. It remembers how far you got with each puzzle.
+
+A puzzle can't be put back into a short link, but the part of its game ID
+after the colon can be added to \cw{https://sudokupad.app/} to open it
+there, including those made here.
+
+\H{sudokupad-controls} \I{controls, for SudokuPad}SudokuPad controls
+
+If the rules are on the screen, click to turn the page or to begin.
+
+Click on a square to select it, or drag to select several. Right-click
+to add a square to the selection or take it out. You can also move with
+the cursor keys, and hold Shift to select more squares.
+
+Type a digit to write it in every selected square, and again to remove
+it. Digits above 9 are the capital letters A to F. Backspace removes
+digits, then marks, then colours.
+
+What a digit does depends on the mode, which you can choose with these
+keys or by pressing Return:
+
+\dt Z
+
+\dd Digits.
+
+\dt X
+
+\dd Small marks in the corners of the squares.
+
+\dt C or M
+
+\dd Small marks in the middle of the squares. (In puzzles with digits up
+to C, a capital C is the digit.)
+
+\dt V
+
+\dd Background colours, one for each digit key.
+
+Other keys:
+
+\dt I
+
+\dd Show the rules.
+
+\dt K
+
+\dd Check whether everything so far is right. If the puzzle came with a
+solution this compares your digits with it, and otherwise it only looks
+for broken rules.
+
+In a puzzle with fog, clues are hidden until you place the right digits
+near them. You can write on the fog.
+
+(All the actions described in \k{common-actions} are also available.)
+
+\H{sudokupad-rules} \I{rules, in SudokuPad}What the program knows of the rules
+
+The rules of a puzzle are only written down for people to read. The
+program looks for the ones it knows, by comparing the text with what is
+drawn. It then highlights digits that break them. It knows the ones that
+most puzzles use, but many puzzles have rules of their own. So if nothing
+is highlighted, that doesn't always mean that nothing is wrong.
+
+A puzzle is finished when the grid agrees with the solution that came
+with it. If there was none, it is finished when the grid is full and
+breaks no rule that the program knows.
+
+\H{sudokupad-parameters} \I{parameters, for SudokuPad}SudokuPad parameters
+
+These parameters are available from the \q{Custom...} option on the
+\q{Type} menu. They are only for making new puzzles.
+
+\dt \e{Size}
+
+\dd Width and height of the grid: 4, 6, 8 or 9.
+
+\dt \e{Diagonals}
+
+\dd No digit repeats on either of the two long diagonals.
+
+\dt \e{Anti-knight}
+
+\dd Squares that are a knight's move apart have different digits.
+
+\dt \e{Thermometers}
+
+\dd Digits increase along each thermometer, starting from its bulb.
+
+\dt \e{Renban lines}
+
+\dd The digits on a purple line are consecutive, in any order.
+
+\dt \e{German whispers}
+
+\dd Neighbouring digits on a green line differ by at least 5.
+
+\dt \e{Between lines}
+
+\dd The digits on the line are between the two in its circles.
+
+\dt \e{Arrows}
+
+\dd The digits along an arrow add up to the one in its circle.
+
+\dt \e{Killer cages}
+
+\dd The digits in a cage are different, and add up to the number in its
+corner.
+
+\dt \e{Kropki dots}
+
+\dd A white dot joins consecutive digits. A black dot joins two digits of
+which one is double the other. Some dots are left out.
+
+\dt \e{XV pairs}
+
+\dd An X joins two digits that add up to 10, and a V two that add up to
+5.
+
+\H{sudokupad-prefs} \I{preferences, for SudokuPad}SudokuPad user preferences
+
+On platforms that support user preferences, the \q{Preferences} option
+on the \q{Game} menu will let you choose:
+
+\b whether to highlight digits that break a rule;
+
+\b whether to highlight every digit that differs from the solution, as
+soon as you enter it.
+
 \A{licence} \I{MIT licence}\ii{Licence}
 
 This software is \i{copyright} 2004-2024 Simon Tatham.

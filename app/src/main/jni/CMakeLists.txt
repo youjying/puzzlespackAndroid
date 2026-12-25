@@ -163,6 +163,12 @@ puzzle(subsets
   DESCRIPTION "Set-defining puzzle"
   OBJECTIVE "Place each set once, in accordance with the subset clues.")
 
+puzzle(sudokupad
+  DISPLAYNAME "SudokuPad"
+  DESCRIPTION "Sudoku variant player"
+  OBJECTIVE "Fill in the grid according to the rules that come with the puzzle."
+  EXTRA_SOURCES sudokupad-data.c sudokupad-rules.c sudokupad-solve.c)
+
 puzzle(undead_plus
   DISPLAYNAME "Undead+"
   DESCRIPTION "Monster-placing puzzle"

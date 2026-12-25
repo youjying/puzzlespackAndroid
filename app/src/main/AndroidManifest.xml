@@ -10,6 +10,8 @@
           android:anyDensity="true"/>
     <!-- Require something mouse-like (by default faketouch requirement), at least for Untangle - and for number-entry games this means you'll have a usable keyboard either on-screen or physically -->
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <!-- Only for opening SudokuPad links -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:logo="@drawable/ic_ab_logo"
         android:label="@string/app_name"
 		android:enableOnBackInvokedCallback="true"
@@ -90,6 +92,27 @@
 			<meta-data android:name="WindowManagerPreference:FreeformWindowSize" android:value="tablet" />
 			<meta-data android:name="WindowManagerPreference:FreeformWindowOrientation" android:value="landscape" />
 			<meta-data android:name="WindowManagerPreference:SuppressWindowControlNavigationButton" android:value="true" />
+        </activity>
+        <activity android:name=".sudokupad.SudokuPadActivity" android:exported="true" android:theme="@style/NoActionBar"
+                  android:label="@string/sudokupad_puzzles"
+                  android:launchMode="singleTop"
+                  android:windowSoftInputMode="adjustResize"
+                  android:parentActivityName=".GameChooser">
+            <intent-filter tools:ignore="AppLinkUrlError">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:scheme="http" />
+                <data android:host="sudokupad.app" />
+                <data android:host="beta.sudokupad.app" />
+                <data android:host="app.crackingthecryptic.com" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
         </activity>
 		<service android:name=".NightModeHelper" android:exported="false"/>
         <activity android:name=".HelpActivity" android:exported="false" android:theme="@style/NoActionBar"

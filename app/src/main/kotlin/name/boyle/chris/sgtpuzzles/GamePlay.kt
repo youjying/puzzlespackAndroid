@@ -88,6 +88,7 @@ import name.boyle.chris.sgtpuzzles.backend.NET
 import name.boyle.chris.sgtpuzzles.backend.PALISADE
 import name.boyle.chris.sgtpuzzles.backend.SAMEGAME
 import name.boyle.chris.sgtpuzzles.backend.SOLO
+import name.boyle.chris.sgtpuzzles.backend.SUDOKUPAD
 import name.boyle.chris.sgtpuzzles.backend.UNDEAD
 import name.boyle.chris.sgtpuzzles.backend.UNEQUAL
 import name.boyle.chris.sgtpuzzles.backend.UNTANGLE
@@ -141,6 +142,8 @@ import name.boyle.chris.sgtpuzzles.launch.GameLaunch.Companion.toGenerateFromCho
 import name.boyle.chris.sgtpuzzles.launch.GameLaunch.Companion.undoingOrRedoingNewGame
 import name.boyle.chris.sgtpuzzles.launch.GameLaunch.Origin.BUTTON_OR_MENU_IN_ACTIVITY
 import name.boyle.chris.sgtpuzzles.launch.GameLaunch.Origin.INTENT_COMPLEX_URI
+import name.boyle.chris.sgtpuzzles.sudokupad.SudokuPadActivity
+import name.boyle.chris.sgtpuzzles.sudokupad.SudokuPadLibrary
 import name.boyle.chris.sgtpuzzles.launch.MenuEntry
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -280,6 +283,8 @@ class GamePlay : ActivityWithLoadButton(), OnSharedPreferenceChangeListener, Gam
         progress = null
     }
 
+    private val sudokuPadLibrary by lazy { SudokuPadLibrary(this) }
+
     private fun saveToString(): String {
         check(currentBackend != null && progress == null) { "saveToString in invalid state" }
         val baos = ByteArrayOutputStream()
@@ -289,9 +294,15 @@ class GamePlay : ActivityWithLoadButton(), OnSharedPreferenceChangeListener, Gam
         return saved
     }
 
-    private fun save() {
+    /**  statusIsCurrent whether the status bar shows this game yet, not the one before it */
+    private fun save(statusIsCurrent: Boolean = false) {
         if (currentBackend == null) return
         val saved = saveToString()
+        if (currentBackend === SUDOKUPAD) {
+            sudokuPadLibrary.recordProgress(
+                saved, everCompleted, if (statusIsCurrent) statusBar.text.toString() else null
+            )
+        }
         state.edit().apply {
             remove("engineName")
             putString(SAVED_BACKEND, currentBackend.toString())
@@ -424,7 +435,11 @@ class GamePlay : ActivityWithLoadButton(), OnSharedPreferenceChangeListener, Gam
         if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) {
             val s = intent.getStringExtra("game")
             val u = intent.data
-            if (!s.isNullOrEmpty()) {
+            val sudokuPadId = intent.getStringExtra(SUDOKUPAD_ID)
+            if (sudokuPadId != null) {
+                startSudokuPad(sudokuPadId)
+                return
+            } else if (!s.isNullOrEmpty()) {
                 Log.d(TAG, "starting game from Intent, " + s.length + " bytes")
                 val launch: GameLaunch = try {
                     ofSavedGameFromIntent(s)
@@ -512,6 +527,23 @@ class GamePlay : ActivityWithLoadButton(), OnSharedPreferenceChangeListener, Gam
                 startChooserAndFinish()
             }
         }
+    }
+
+    /** Open a puzzle from our list, where the user left off if they have played it before. */
+    private fun startSudokuPad(id: String) {
+        val launch = try {
+            val payload = sudokuPadLibrary.payload(id)
+            sudokuPadLibrary.opening(id, payload)
+            sudokuPadLibrary.savedGame(id)?.let { ofLocalState(SUDOKUPAD, it, true) }
+                ?: toGenerate(SUDOKUPAD, payload, INTENT_COMPLEX_URI)
+        } catch (e: IOException) {
+            abort(e.message, true)
+            return
+        } catch (e: IllegalArgumentException) {
+            abort(e.message, true)
+            return
+        }
+        startGame(launch)
     }
 
     private fun warnOfStateLoss(
@@ -624,9 +656,11 @@ class GamePlay : ActivityWithLoadButton(), OnSharedPreferenceChangeListener, Gam
         val solveItem = gameMenu.menu.findItem(R.id.solve)
         solveItem.isEnabled = solveEnabled
         solveItem.isVisible = solveEnabled
+        gameMenu.menu.findItem(R.id.sudokupad_list).isVisible = currentBackend === SUDOKUPAD
         gameMenu.setOnMenuItemClickListener { item: MenuItem ->
             when (item.itemId) {
                 R.id.new_game -> startNewGame()
+                R.id.sudokupad_list -> showSudokuPadList()
                 R.id.restart -> gameEngine.restartEvent()
                 R.id.solve -> solveMenuItemClicked()
                 R.id.load -> loadGame()
@@ -820,6 +854,10 @@ class GamePlay : ActivityWithLoadButton(), OnSharedPreferenceChangeListener, Gam
         currentBackend?.let {
             setKeys(gameEngine.requestKeys(it, gameEngine.currentParams, isPalisadeFullCursor()))
         }
+    }
+
+    private fun showSudokuPadList() {
+        startActivity(Intent(this, SudokuPadActivity::class.java))
     }
 
     private fun startNewGame() {
@@ -1020,7 +1058,7 @@ class GamePlay : ActivityWithLoadButton(), OnSharedPreferenceChangeListener, Gam
 
     override fun onPause() {
         handler.removeMessages(MsgType.TIMER.ordinal)
-        if (progress == null) save()
+        if (progress == null) save(true)
         super.onPause()
     }
 
@@ -1260,7 +1298,9 @@ class GamePlay : ActivityWithLoadButton(), OnSharedPreferenceChangeListener, Gam
         darkenTopDrawable(dialogBinding.newGame)
         dialogBinding.newGame.setOnClickListener {
             d.dismiss()
-            startNewGame()
+            // After a puzzle from the list, the next thing is probably another one
+            if (currentBackend === SUDOKUPAD && sudokuPadLibrary.isOurs(saveToString())) showSudokuPadList()
+            else startNewGame()
         }
         darkenTopDrawable(dialogBinding.typeMenu)
         dialogBinding.typeMenu.setOnClickListener {
@@ -1475,6 +1515,7 @@ class GamePlay : ActivityWithLoadButton(), OnSharedPreferenceChangeListener, Gam
     companion object {
         private const val TAG = "GamePlay"
         const val OUR_SCHEME = "sgtpuzzles"
+        const val SUDOKUPAD_ID = "sudokuPadId"
         const val MIME_TYPE = "text/prs.sgtatham.puzzles"
         private val DIMENSIONS = Pattern.compile("(\\d+)( ?)x\\2(\\d+)(.*)")
         const val MAX_SAVE_SIZE: Long = 1000000 // 1MB; we only have 16MB of heap
