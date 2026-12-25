@@ -95,7 +95,8 @@ include(icons/icons.cmake)
 # each puzzle.
 function(puzzle NAME)
   cmake_parse_arguments(OPT
-    "" "DISPLAYNAME;DESCRIPTION;OBJECTIVE;WINDOWS_EXE_NAME" "" ${ARGN})
+    "" "DISPLAYNAME;DESCRIPTION;OBJECTIVE;WINDOWS_EXE_NAME"
+    "EXTRA_SOURCES" ${ARGN})
 
   if(NOT DEFINED OPT_WINDOWS_EXE_NAME)
     set(OPT_WINDOWS_EXE_NAME ${NAME})
@@ -133,13 +134,15 @@ function(puzzle NAME)
 
   if (official)
     set(puzzle_names ${puzzle_names} ${NAME} PARENT_SCOPE)
-    set(puzzle_sources ${puzzle_sources} ${CMAKE_CURRENT_SOURCE_DIR}/${NAME}.c PARENT_SCOPE)
+    set(all_sources ${NAME}.c ${OPT_EXTRA_SOURCES})
+    list(TRANSFORM all_sources PREPEND ${CMAKE_CURRENT_SOURCE_DIR}/)
+    set(puzzle_sources ${puzzle_sources} ${all_sources} PARENT_SCOPE)
   endif()
 
   get_platform_puzzle_extra_source_files(extra_files ${NAME} FALSE)
 
   if (build_individual_puzzles)
-    add_executable(${EXENAME} ${NAME}.c ${extra_files})
+    add_executable(${EXENAME} ${NAME}.c ${OPT_EXTRA_SOURCES} ${extra_files})
     target_link_libraries(${EXENAME}
       common ${platform_gui_libs} ${platform_libs})
     set_property(TARGET ${EXENAME} PROPERTY exename ${EXENAME})
