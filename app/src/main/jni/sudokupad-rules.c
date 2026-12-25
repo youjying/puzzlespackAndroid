@@ -1122,7 +1122,7 @@ static bool add_line(ctx *x, const path *t, int rule, const char *clause)
             spad_add(x->m, SPC_RENBAN, n, u, 0, rule);
         break;
       case R_DOUBLERENBAN:
-        if (n < 4 || n > 31)
+        if (n < 4 || n % 2 || n > 2 * x->digits)
             ok = false;
         else
             spad_add(x->m, SPC_DOUBLERENBAN, n, u, 0, rule);

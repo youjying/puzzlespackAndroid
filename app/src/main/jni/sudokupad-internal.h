@@ -173,7 +173,7 @@ enum {
     /* The cells after the first two sum to the number that the first two
      * make, read in one order or the other */
     SPC_SPLITPEA,
-    /* The line can be cut into two renbans of two cells or more */
+    /* The cells hold two sets of n/2 consecutive digits, in any order */
     SPC_DOUBLERENBAN,
     /* At least one cell has a value in each of the sets table[0..k-1] */
     SPC_CLASSES,

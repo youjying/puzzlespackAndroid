@@ -206,6 +206,41 @@ static bool renban_possible(const spad_mask *d, int n)
 }
 
 /*
+ * The cells hold two runs of n/2 consecutive digits, mixed in any order.
+ * The runs may overlap.
+ */
+static bool double_renban_possible(const spad_mask *d, int n)
+{
+    int fixed[SPAD_MAXVALUE + 1], open[SPAD_MAXVALUE + 1];
+    int s, t, i, v;
+    const int len = n / 2;
+
+    if (n % 2 || len > SPAD_MAXVALUE)
+        return false;
+    for (v = 0; v <= SPAD_MAXVALUE; v++) {
+        fixed[v] = open[v] = 0;
+        for (i = 0; i < n; i++) {
+            fixed[v] += d[i] == BIT(v);
+            open[v] += (d[i] & BIT(v)) != 0;
+        }
+    }
+    for (s = 0; s + len - 1 <= SPAD_MAXVALUE; s++) {
+        for (t = s; t + len - 1 <= SPAD_MAXVALUE; t++) {
+            const spad_mask a = (BIT(len) - 1) << s, b = (BIT(len) - 1) << t;
+            for (v = 0; v <= SPAD_MAXVALUE; v++) {
+                const int want = ((a & BIT(v)) != 0) + ((b & BIT(v)) != 0);
+                if (fixed[v] > want || open[v] < want)
+                    break;
+            }
+            for (i = 0; i < n && (d[i] & (a | b)); i++);
+            if (v > SPAD_MAXVALUE && i == n)
+                return true;
+        }
+    }
+    return false;
+}
+
+/*
  * Can the constraint be met, if cell i has one of the values in d[i]?
  * No d[i] is empty. It may answer true when the truth is no, but must be
  * exact when every cell has just one value.
@@ -383,10 +418,7 @@ static bool con_possible(const spad_model *m, const spad_con *c,
         return false;
 
       case SPC_DOUBLERENBAN:
-        for (i = 2; i <= n - 2; i++)
-            if (renban_possible(d, i) && renban_possible(d + i, n - i))
-                return true;
-        return false;
+        return double_renban_possible(d, n);
 
       case SPC_CLASSES:
         for (i = 0; i < k; i++) {
