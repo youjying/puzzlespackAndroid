@@ -45,6 +45,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -60,6 +61,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
 import androidx.core.net.toUri
+import androidx.core.view.WindowCompat
 import name.boyle.chris.sgtpuzzles.GamePlay
 import name.boyle.chris.sgtpuzzles.NightModeHelper.ActivityWithNightMode
 import name.boyle.chris.sgtpuzzles.R
@@ -82,7 +84,15 @@ class SudokuPadActivity : ActivityWithNightMode() {
         super.onCreate(savedInstanceState)
         library = SudokuPadLibrary(this)
         setContent {
-            MaterialTheme(if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
+            val dark = isSystemInDarkTheme()
+            SideEffect {
+                // The theme is a dark one, so the system's icons would be white on white by day
+                with(WindowCompat.getInsetsController(window, window.decorView)) {
+                    isAppearanceLightStatusBars = !dark
+                    isAppearanceLightNavigationBars = !dark
+                }
+            }
+            MaterialTheme(if (dark) darkColorScheme() else lightColorScheme()) {
                 Screen()
             }
         }
