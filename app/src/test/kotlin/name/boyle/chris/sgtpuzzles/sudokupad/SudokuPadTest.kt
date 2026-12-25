@@ -72,6 +72,13 @@ class SudokuPadTest {
     }
 
     @Test
+    fun findsTitlesInTheStatusBar() {
+        assertEquals("A [B] by C", SudokuPadLibrary.titleInStatus("[Digits] A [B] by C"))
+        assertEquals("A by C", SudokuPadLibrary.titleInStatus("Good so far. [Corner marks] A by C"))
+        assertNull(SudokuPadLibrary.titleInStatus("COMPLETED! Well done! A by C"))
+    }
+
+    @Test
     fun readsTheIndex() {
         val p = SudokuPadLibrary.parseLine(
             "000WG4\tHappy\tSungori\t2026-12-07\t2\t0\t92\t47\t1\tKiller cages;Kropki dots\thttps://x/\t2443\tMark")

@@ -101,7 +101,7 @@ class SudokuPadLibrary(private val context: Context) {
     fun isOurs(saved: String) = idOf(saved) != null
 
     /** Keep the state of a game, if it is one of our puzzles and not one that was generated. */
-    fun recordProgress(saved: String, solved: Boolean, status: String?) {
+    fun recordProgress(saved: String, solved: Boolean, title: String?) {
         val id = idOf(saved) ?: return
         val untouched = saved.contains("NSTATES :1:1\n")
         try {
@@ -115,9 +115,8 @@ class SudokuPadLibrary(private val context: Context) {
         prefs.edit {
             if (solved) putString(PROGRESS + id, "solved")
             else if (!untouched && progress(id) == Progress.NEW) putString(PROGRESS + id, "started")
-            // Only the game itself can read a title out of the data
-            if (id.startsWith(SudokuPadPuzzle.LINK_PREFIX))
-                status?.let(STATUS_TITLE::find)?.let { putString(TITLE + id, it.groupValues[1]) }
+            if (title != null && id.startsWith(SudokuPadPuzzle.LINK_PREFIX))
+                putString(TITLE + id, title)
         }
     }
 
@@ -201,7 +200,14 @@ class SudokuPadLibrary(private val context: Context) {
         private const val MAX_PAYLOAD = 1000000
 
         private val DESC = Regex("""(?m)^DESC *:\d+:(.*)$""")
-        private val STATUS_TITLE = Regex("""^\[[^]]*] (.+)$""")
+        private val STATUS_TITLE =
+            Regex("""^(?:Good so far\. |Something is wrong\. )?\[[^]]*] (.+)$""")
+
+        /**
+         * The title and author in the game's status bar, or null if it has something else. Only
+         * the game itself can read them out of the puzzle's data.
+         */
+        internal fun titleInStatus(status: String) = STATUS_TITLE.find(status)?.groupValues?.get(1)
 
         @Volatile
         private var listed: List<SudokuPadPuzzle>? = null

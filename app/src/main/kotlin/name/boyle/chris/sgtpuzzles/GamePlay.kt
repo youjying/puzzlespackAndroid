@@ -294,14 +294,14 @@ class GamePlay : ActivityWithLoadButton(), OnSharedPreferenceChangeListener, Gam
         return saved
     }
 
-    /**  statusIsCurrent whether the status bar shows this game yet, not the one before it */
-    private fun save(statusIsCurrent: Boolean = false) {
+    /** Title and author of the current SudokuPad puzzle, once its status bar has shown them */
+    private var sudokuPadTitle: String? = null
+
+    private fun save() {
         if (currentBackend == null) return
         val saved = saveToString()
         if (currentBackend === SUDOKUPAD) {
-            sudokuPadLibrary.recordProgress(
-                saved, everCompleted, if (statusIsCurrent) statusBar.text.toString() else null
-            )
+            sudokuPadLibrary.recordProgress(saved, everCompleted, sudokuPadTitle)
         }
         state.edit().apply {
             remove("engineName")
@@ -962,6 +962,7 @@ class GamePlay : ActivityWithLoadButton(), OnSharedPreferenceChangeListener, Gam
             return
         }
         currentBackend = startingBackend
+        sudokuPadTitle = null
         refreshColours()
         gameView.resetZoomForClear()
         gameView.clear()
@@ -1058,7 +1059,7 @@ class GamePlay : ActivityWithLoadButton(), OnSharedPreferenceChangeListener, Gam
 
     override fun onPause() {
         handler.removeMessages(MsgType.TIMER.ordinal)
-        if (progress == null) save(true)
+        if (progress == null) save()
         super.onPause()
     }
 
@@ -1332,6 +1333,9 @@ class GamePlay : ActivityWithLoadButton(), OnSharedPreferenceChangeListener, Gam
 
     @UsedByJNI
     override fun setStatus(status: String) {
+        if (currentBackend === SUDOKUPAD) {
+            SudokuPadLibrary.titleInStatus(status)?.let { sudokuPadTitle = it }
+        }
         statusBar.apply {
             text = status.ifEmpty { " " } // Ensure consistent height
             importantForAccessibility =
