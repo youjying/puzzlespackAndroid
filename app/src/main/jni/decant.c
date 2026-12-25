@@ -44,6 +44,10 @@
 #define SOLVE_LIMIT 400000
 #define PROBE_LIMIT 3000
 #define DFS_MAXDEPTH 2000
+/* Swaps tried per dot when mixing up a layout known to be solvable. */
+#define MIX_SWAPS 4
+/* Unsolvable random layouts to accept before using mixed_layout(). */
+#define MAX_FAILURES 500
 /* Random shortest solutions sampled per puzzle by the difficulty score. */
 #define NWALKS 16
 
@@ -230,6 +234,9 @@ static game_params *dup_params(const game_params *params)
 static void decode_params(game_params *params, char const *string)
 {
     const char *p = string;
+
+    /* Absence of 'h' means no hidden dots, whatever *params said before. */
+    params->hidden = false;
 
     while (*p) {
         char c = *p++;
@@ -965,6 +972,126 @@ static void random_layout(const game_params *params, random_state *rs,
     } while (trivial);
 }
 
+/*
+ * Make a layout that is certain to be solvable, by starting from a
+ * solved position and making random pours backwards until the spare
+ * tubes are empty again.
+ *
+ * Undoing a pour from s to d takes j dots off d and puts them on s. For
+ * the forward pour to be legal and to move exactly those j dots, s must
+ * have been empty or have had a different colour on top, and d must be
+ * left empty or with the same colour on top.
+ */
+static void reverse_layout(const game_params *params, random_state *rs,
+                           unsigned char *g)
+{
+    struct decant_dims dm;
+    int cap = params->cap, nt = params->ntubes, nc = params->ncolours;
+    int maxsteps = 20 * nc * cap;
+    int moves[MAXTUBES * MAXTUBES * MAXCAP], perm[MAXTUBES];
+    unsigned char w[MAXTUBES * MAXCAP];
+    int step, s, d, j, t, n;
+    bool found = false;
+
+    dm.ntubes = nt;
+    dm.cap = cap;
+    dm.keylen = nt * cap;
+
+  restart:
+    memset(w, 0, dm.keylen);
+    for (t = 0; t < nc; t++)
+        memset(w + t * cap, t + 1, cap);
+
+    for (step = 1; step <= maxsteps; step++) {
+        n = 0;
+        for (d = 0; d < nt; d++) {
+            const unsigned char *td = w + d * cap;
+            int ld = tube_len(td, cap), run = top_run(td, ld);
+            for (s = 0; s < nt; s++) {
+                const unsigned char *ts = w + s * cap;
+                int ls = tube_len(ts, cap);
+                if (s == d || ld == 0 ||
+                    (ls > 0 && ts[ls - 1] == td[ld - 1]))
+                    continue;
+                for (j = 1; j <= run && j <= cap - ls; j++) {
+                    if (j == run && run < ld)
+                        continue;      /* would uncover another colour */
+                    if (j == ld && ls == 0)
+                        continue;      /* just swaps two tubes */
+                    moves[n++] = (s * MAXTUBES + d) * (MAXCAP + 1) + j;
+                }
+            }
+        }
+        if (n == 0)
+            break;
+        n = moves[random_upto(rs, n)];
+        j = n % (MAXCAP + 1);
+        n /= MAXCAP + 1;
+        do_pour(&dm, w, n % MAXTUBES, n / MAXTUBES, j);
+
+        /* If this is a complete layout, it's the best one so far. */
+        n = 0;
+        for (t = 0; t < nt; t++) {
+            const unsigned char *tt = w + t * cap;
+            int l = tube_len(tt, cap);
+            if (l == cap && top_run(tt, l) < l)
+                perm[n++] = t;
+            else if (l > 0)
+                break;                 /* part full, or already finished */
+        }
+        if (t == nt) {
+            assert(n == nc);
+            shuffle(perm, n, sizeof(*perm), rs);
+            memset(g, 0, dm.keylen);
+            for (t = 0; t < n; t++)
+                memcpy(g + t * cap, w + perm[t] * cap, cap);
+            found = true;
+        }
+    }
+    if (!found)
+        goto restart;
+}
+
+/*
+ * Make a random solvable layout for sizes where nearly every random
+ * layout is unsolvable. Backwards pours alone leave the dots poorly
+ * mixed, which makes for easy puzzles, so use them only as a starting
+ * point: then swap random pairs of dots, keeping each swap that leaves
+ * the puzzle solvable. In the long run that visits all the solvable
+ * layouts it can reach equally often, so the result resembles what
+ * random_layout() would have found eventually.
+ */
+static void mixed_layout(const game_params *params, random_state *rs,
+                         unsigned char *g)
+{
+    struct decant_dims dm;
+    int cap = params->cap, n = params->ncolours * cap;
+    int *moves = snewn(2 * DFS_MAXDEPTH, int);
+    int i;
+
+    dm.ntubes = params->ntubes;
+    dm.cap = cap;
+    dm.keylen = dm.ntubes * cap;
+
+    reverse_layout(params, rs, g);
+    for (i = 0; i < MIX_SWAPS * n; i++) {
+        int a = random_upto(rs, n), b = random_upto(rs, n);
+        unsigned char ca = g[a], cb = g[b];
+
+        if (ca == cb)
+            continue;
+        g[a] = cb;
+        g[b] = ca;
+        if (top_run(g + a / cap * cap, cap) == cap ||
+            top_run(g + b / cap * cap, cap) == cap ||
+            dfs_solve(&dm, g, PROBE_LIMIT, moves, DFS_MAXDEPTH) < 0) {
+            g[a] = ca;
+            g[b] = cb;
+        }
+    }
+    sfree(moves);
+}
+
 static char *encode_desc(const game_params *params, const unsigned char *g,
                          int par, bool par_exact)
 {
@@ -989,7 +1116,7 @@ static char *new_game_desc(const game_params *params, random_state *rs,
     struct decant_dims dm;
     unsigned char g[MAXCANDS][MAXTUBES * MAXCAP];
     struct decant_analysis an[MAXCANDS];
-    int order[MAXCANDS], found = 0, i, j, pick;
+    int order[MAXCANDS], found = 0, failures = 0, i, j, pick;
     int want = decant_diffcands[params->diff];
 
     assert(want <= MAXCANDS);
@@ -998,10 +1125,15 @@ static char *new_game_desc(const game_params *params, random_state *rs,
     dm.keylen = dm.ntubes * dm.cap;
 
     while (found < want) {
-        random_layout(params, rs, g[found]);
+        if (failures < MAX_FAILURES)
+            random_layout(params, rs, g[found]);
+        else
+            mixed_layout(params, rs, g[found]);
         analyse(&dm, g[found], rs, &an[found]);
         if (an[found].solvable)
             found++;
+        else
+            failures++;
     }
 
     /* Rank the candidates, hardest first (stable, so deterministic). */
@@ -1548,6 +1680,7 @@ static game_state *execute_move(const game_state *state, const char *move)
                 ret->nhidden[s] = (ret->hidden && len > 0) ? len - 1 : 0;
             }
             ret->completed = false;
+            ret->moves = 0;
             p++;
         }
         memcpy(g, ret->tubes, dm.keylen);
@@ -1816,7 +1949,9 @@ static void game_redraw(drawing *dr, game_drawstate *ds,
         for (i = 0; i < len; i++)
             app[i] = (i < state->nhidden[t]) ? DOT_HIDDEN : tt[i];
         if (ui->sel == t) {
-            app[MAXCAP] = top_run(tt, len);
+            /* Lift only dots the player can see: a concealed dot of the
+             * same colour will pour too, but mustn't be given away. */
+            app[MAXCAP] = min(top_run(tt, len), len - state->nhidden[t]);
             app[MAXCAP + 1] |= F_SELECTED;
         }
         if (ui->cur_visible && ui->cur == t)
@@ -1954,7 +2089,10 @@ const struct game thegame = {
 /*
  * decantsolver <params>:<desc>   solve a puzzle and print the moves
  * decantsolver -g N <params>     analyse N random layouts and print
- *                                difficulty statistics (for tuning)
+ *                                difficulty statistics (for tuning);
+ *                                -r makes them with mixed_layout()
+ * decantsolver -t <params>:<desc>
+ *                                follow Solve's hints and check they win
  */
 
 #include <time.h>
@@ -1965,12 +2103,14 @@ int main(int argc, char **argv)
     const char *err;
     char *id = NULL, *desc;
     int gen = 0;
-    bool follow = false;
+    bool follow = false, reverse = false;
 
     while (--argc > 0) {
         char *arg = *++argv;
         if (!strcmp(arg, "-t")) {
             follow = true;
+        } else if (!strcmp(arg, "-r")) {
+            reverse = true;
         } else if (!strcmp(arg, "-g") && argc > 1) {
             gen = atoi(*++argv);
             argc--;
@@ -1982,7 +2122,8 @@ int main(int argc, char **argv)
         }
     }
     if (!id) {
-        fprintf(stderr, "usage: decantsolver [-g N] <params>[:<desc>]\n");
+        fprintf(stderr, "usage: decantsolver [-t] <params>:<desc>\n"
+                "       decantsolver [-r] -g N <params>\n");
         return 1;
     }
 
@@ -2010,7 +2151,10 @@ int main(int argc, char **argv)
         for (i = 0; i < gen; i++) {
             struct decant_analysis an;
             clock_t t0 = clock();
-            random_layout(p, rs, g);
+            if (reverse)
+                mixed_layout(p, rs, g);
+            else
+                random_layout(p, rs, g);
             analyse(&dm, g, rs, &an);
             if (an.solvable)
                 nsolvable++;
