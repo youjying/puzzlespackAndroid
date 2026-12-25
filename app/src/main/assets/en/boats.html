@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
+"http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=US-ASCII">
+<title>Boats</title>
+<link rel="previous" href="ascent.html">
+<link rel="ToC" href="index.html">
+<link rel="up" href="index.html">
+<link rel="index" href="docindex.html">
+<link rel="next" href="bricks.html">
+<style type="text/css">body { word-wrap: break-word; } body.night { color: #dddddd; background: #000000; } body.night a:link { color: #8888ff; } body.night a:visited { color: #cc88ff; }</style></head>
+<body>
+<p><a href="ascent.html">Previous</a> | <a href="index.html">Contents</a> | <a href="docindex.html">Index</a> | <a href="bricks.html">Next</a></p>
+<h1><a name="C46"></a>Chapter 46: <a name="i0"></a>Boats</h1>
+<p>
+You have a grid, and a fleet of boats hidden in it. The boats can lie horizontally or vertically, and never touch each other, not even diagonally. The number beside each row and column says how many of its squares contain part of a boat. Find all the boats.
+</p>
+<p>
+Some parts of boats are given. The fleet is listed below the grid, and each boat is crossed off when you have found it, which means that it must be surrounded by water on all sides.
+</p>
+<p>
+This puzzle is best known as &#8216;Battleships&#8217;. This implementation is by Lennard Sprong.
+</p>
+<h2><a name="S46.1"></a>46.1 <a name="i1"></a>Boats controls</h2>
+<p>
+Left-click in a square to place part of a boat. It is drawn as a small square until you have filled in its surroundings, after which it takes on the right shape. Right-click to place water. You can drag to fill in several squares.
+</p>
+<p>
+You can also move a cursor with the cursor keys, and press Return to place part of a boat or the space bar to place water.
+</p>
+<p>
+(All the actions described in <a href="common.html#S2.1">section 2.1</a> are also available.)
+</p>
+<h2><a name="S46.2"></a>46.2 <a name="i2"></a>Boats parameters</h2>
+<p>
+These parameters are available from the &#8216;Custom...&#8217; option on the &#8216;Type&#8217; menu.
+</p>
+<dl><dt>
+<em>Width</em>, <em>Height</em>
+</dt>
+<dd>
+Size of the grid in squares.
+</dd>
+<dt>
+<em>Fleet size</em>
+</dt>
+<dd>
+The length of the longest boat.
+</dd>
+<dt>
+<em>Fleet configuration</em>
+</dt>
+<dd>
+How many boats there are of each length, starting from length 1. For example, &#8216;<code>3,2,1</code>&#8217; means three boats of length 1, two of length 2 and one of length 3.
+</dd>
+<dt>
+<em>Difficulty</em>
+</dt>
+<dd>
+Controls the difficulty of the generated puzzle. Higher difficulties require more complex reasoning.
+</dd>
+<dt>
+<em>Remove numbers</em>
+</dt>
+<dd>
+Makes the puzzle harder by leaving out some of the numbers.
+</dd>
+</dl>
+
+<hr><address></address></body>
+</html>

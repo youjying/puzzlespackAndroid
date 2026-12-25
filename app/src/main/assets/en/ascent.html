@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
+"http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=US-ASCII">
+<title>Ascent</title>
+<link rel="previous" href="abcd.html">
+<link rel="ToC" href="index.html">
+<link rel="up" href="index.html">
+<link rel="index" href="docindex.html">
+<link rel="next" href="boats.html">
+<style type="text/css">body { word-wrap: break-word; } body.night { color: #dddddd; background: #000000; } body.night a:link { color: #8888ff; } body.night a:visited { color: #cc88ff; }</style></head>
+<body>
+<p><a href="abcd.html">Previous</a> | <a href="index.html">Contents</a> | <a href="docindex.html">Index</a> | <a href="boats.html">Next</a></p>
+<h1><a name="C45"></a>Chapter 45: <a name="i0"></a>Ascent</h1>
+<p>
+You have a grid with some numbers in it. Fill in the missing ones, so that every number from 1 to the highest appears exactly once, and each number is next to the one that follows it. Diagonal neighbours count, unless the grid type says otherwise.
+</p>
+<p>
+In &#8216;Edges&#8217; mode, the grid is surrounded by numbers in arrows. Each arrow points along the row, column or diagonal which contains that number.
+</p>
+<p>
+This type of puzzle was invented by Gyora Benedek and is known as &#8216;Hidato&#8217; or &#8216;Hidoku&#8217;. The Edges mode is based on &#8216;1to25&#8217; by Jeff Widderich. This implementation is by Lennard Sprong.
+</p>
+<h2><a name="S45.1"></a>45.1 <a name="i1"></a>Ascent controls</h2>
+<p>
+There are three ways to enter a number:
+</p>
+<ul><li>
+Click on a number to highlight it, and then click on or drag to an adjacent square to place the next number in the sequence.
+</li>
+<li>
+Click on an empty square and type a number. Press Return or a cursor key, or click anywhere, to finish it.
+</li>
+<li>
+In Edges mode, drag from a number on the edge to an empty square in its row, column or diagonal.
+</li>
+</ul>
+<p>
+Right-click or right-drag on numbers to remove them.
+</p>
+<p>
+You can also draw a path before you know its numbers: left-drag across empty squares to draw a line, and right-click or right-drag to remove it. When a path contains only one number, its ends show in small figures which numbers could go there.
+</p>
+<p>
+The cursor keys and Return can be used in place of the mouse.
+</p>
+<p>
+(All the actions described in <a href="common.html#S2.1">section 2.1</a> are also available.)
+</p>
+<h2><a name="S45.2"></a>45.2 <a name="i2"></a>Ascent parameters</h2>
+<p>
+These parameters are available from the &#8216;Custom...&#8217; option on the &#8216;Type&#8217; menu.
+</p>
+<dl><dt>
+<em>Width</em>, <em>Height</em>
+</dt>
+<dd>
+Size of the grid in squares.
+</dd>
+<dt>
+<em>Always show start and end points</em>
+</dt>
+<dd>
+If this is turned on, the first and last numbers are always given.
+</dd>
+<dt>
+<em>Symmetrical clues</em>
+</dt>
+<dd>
+Makes the given numbers form a symmetric pattern. This usually leads to easier puzzles.
+</dd>
+<dt>
+<em>Grid type</em>
+</dt>
+<dd>
+Rectangle, Rectangle (no diagonals), Hexagon, Honeycomb or Edges.
+</dd>
+<dt>
+<em>Difficulty</em>
+</dt>
+<dd>
+Controls the difficulty of the generated puzzle. Higher difficulties require more complex reasoning.
+</dd>
+</dl>
+
+<hr><address></address></body>
+</html>

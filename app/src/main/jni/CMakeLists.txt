@@ -80,6 +80,105 @@ cliprogram(galaxiespicture galaxies.c
 guiprogram(galaxieseditor galaxies.c
   COMPILE_DEFINITIONS EDITOR)
 
+# Puzzles from the contrib directory of our desktop repository.
+
+puzzle(abcd
+  DISPLAYNAME "ABCD"
+  DESCRIPTION "Letter placement puzzle"
+  OBJECTIVE "Place letters according to the numbers. Identical letters cannot touch.")
+
+puzzle(ascent
+  DISPLAYNAME "Ascent"
+  DESCRIPTION "Path-finding puzzle"
+  OBJECTIVE "Place each number once to create a path.")
+
+puzzle(boats
+  DISPLAYNAME "Boats"
+  DESCRIPTION "Boat-placing puzzle"
+  OBJECTIVE "Find the fleet in the grid.")
+
+puzzle(bricks
+  DISPLAYNAME "Bricks"
+  DESCRIPTION "Hexagonal shading puzzle"
+  OBJECTIVE "Shade several cells in the hexagonal grid while making sure each cell has another shaded cell below it.")
+
+puzzle(clusters
+  DISPLAYNAME "Clusters"
+  DESCRIPTION "Red and blue grid puzzle"
+  OBJECTIVE "Fill in the grid with red and blue clusters, with all dead ends given.")
+
+puzzle(crossing
+  DISPLAYNAME "Crossing"
+  DESCRIPTION "Number crossword puzzle"
+  OBJECTIVE "Place each number from the list into the crossword.")
+
+puzzle(flow
+  DISPLAYNAME "Flow"
+  DESCRIPTION "Path-drawing puzzle"
+  OBJECTIVE "Draw a connected path that matches the clues.")
+
+puzzle(mathrax
+  DISPLAYNAME "Mathrax"
+  DESCRIPTION "Latin square puzzle"
+  OBJECTIVE "Place each number according to the arithmetic clues.")
+
+puzzle(rome
+  DISPLAYNAME "Rome"
+  DESCRIPTION "Arrow-placing puzzle"
+  OBJECTIVE "Fill the grid with arrows leading to a goal.")
+
+puzzle(salad
+  DISPLAYNAME "Salad"
+  DESCRIPTION "Pseudo-Latin square puzzle"
+  OBJECTIVE "Place each character once in every row and column. Some squares remain empty.")
+
+puzzle(seismic
+  DISPLAYNAME "Seismic"
+  DESCRIPTION "Number placement puzzle"
+  OBJECTIVE "Place numbers in each area, keeping enough distance between equal numbers.")
+
+puzzle(solo_plus
+  DISPLAYNAME "Solo+"
+  DESCRIPTION "Number placement puzzle"
+  OBJECTIVE "Fill in the grid so that each row, column and square \
+block contains one of every digit.")
+
+puzzle(spokes
+  DISPLAYNAME "Spokes"
+  DESCRIPTION "Wheel-connecting puzzle"
+  OBJECTIVE "Connect all hubs using horizontal, vertical and diagonal lines.")
+
+puzzle(stellar
+  DISPLAYNAME "Stellar"
+  DESCRIPTION "Astronomical objects placing puzzle"
+  OBJECTIVE "Place stars and nebulae so that the given planets are correctly illuminated.")
+
+puzzle(sticks
+  DISPLAYNAME "Sticks"
+  DESCRIPTION "Line-drawing puzzle"
+  OBJECTIVE "Fill in the grid with horizontal and vertical line segments.")
+
+puzzle(subsets
+  DISPLAYNAME "Subsets"
+  DESCRIPTION "Set-defining puzzle"
+  OBJECTIVE "Place each set once, in accordance with the subset clues.")
+
+puzzle(undead_plus
+  DISPLAYNAME "Undead+"
+  DESCRIPTION "Monster-placing puzzle"
+  OBJECTIVE "Place ghosts, vampires and zombies so that the right \
+numbers of them can be seen in mirrors.")
+
+puzzle(unequal_plus
+  DISPLAYNAME "Unequal+"
+  DESCRIPTION "Latin square puzzle"
+  OBJECTIVE "Complete the latin square in accordance with the > signs.")
+
+puzzle(walls
+  DISPLAYNAME "Walls"
+  DESCRIPTION "Path-finding puzzle"
+  OBJECTIVE "Find a path through a maze.")
+
 puzzle(guess
   DISPLAYNAME "Guess"
   DESCRIPTION "Combination-guessing puzzle"

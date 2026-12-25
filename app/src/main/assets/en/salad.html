@@ -1,0 +1,79 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
+"http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=US-ASCII">
+<title>Salad</title>
+<link rel="previous" href="rome.html">
+<link rel="ToC" href="index.html">
+<link rel="up" href="index.html">
+<link rel="index" href="docindex.html">
+<link rel="next" href="seismic.html">
+<style type="text/css">body { word-wrap: break-word; } body.night { color: #dddddd; background: #000000; } body.night a:link { color: #8888ff; } body.night a:visited { color: #cc88ff; }</style></head>
+<body>
+<p><a href="rome.html">Previous</a> | <a href="index.html">Contents</a> | <a href="docindex.html">Index</a> | <a href="seismic.html">Next</a></p>
+<h1><a name="C53"></a>Chapter 53: <a name="i0"></a>Salad</h1>
+<p>
+You have a square grid. Put characters in some of its squares, so that each character appears exactly once in every row and column. The other squares stay empty. There are two versions:
+</p>
+<ul><li>
+In &#8216;ABC End View&#8217;, a letter outside the grid is the first one you would see when looking along that row or column from there.
+</li>
+<li>
+In &#8216;Number Ball&#8217;, squares with a ball must contain a number, and squares with a cross must stay empty.
+</li>
+</ul>
+<p>
+Number Ball was invented by Inaba Naoki. This implementation is by Lennard Sprong.
+</p>
+<h2><a name="S53.1"></a>53.1 <a name="i1"></a>Salad controls</h2>
+<p>
+Left-click in a square to select it, then type a character to fill it in. Press Backspace or the space bar to clear a square.
+</p>
+<p>
+Right-click in a square and then type a character to add or remove a pencil mark. Pencil marks are for your own use: the game ignores them.
+</p>
+<p>
+You can also move the selection with the cursor keys, and press Return to switch between entering characters and pencil marks.
+</p>
+<p>
+Press &#8216;X&#8217; to mark a square as empty, or &#8216;O&#8217; to mark it as not empty when you don't know yet what goes there. &#8216;X&#8217; can be used as a pencil mark as well.
+</p>
+<p>
+Pressing &#8216;M&#8217; fills every empty square with all possible pencil marks.
+</p>
+<p>
+(All the actions described in <a href="common.html#S2.1">section 2.1</a> are also available.)
+</p>
+<h2><a name="S53.2"></a>53.2 <a name="i2"></a>Salad parameters</h2>
+<p>
+These parameters are available from the &#8216;Custom...&#8217; option on the &#8216;Type&#8217; menu.
+</p>
+<dl><dt>
+<em>Game mode</em>
+</dt>
+<dd>
+Choose between ABC End View and Number Ball.
+</dd>
+<dt>
+<em>Size (s*s)</em>
+</dt>
+<dd>
+Size of the grid in squares.
+</dd>
+<dt>
+<em>Symbols</em>
+</dt>
+<dd>
+The number of different characters. This must be lower than the size of the grid.
+</dd>
+<dt>
+<em>Difficulty</em>
+</dt>
+<dd>
+Controls the difficulty of the generated puzzle. Higher difficulties require more complex reasoning.
+</dd>
+</dl>
+
+<hr><address></address></body>
+</html>

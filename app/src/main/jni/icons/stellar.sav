@@ -1,0 +1,11 @@
+SAVEFILE:41:Simon Tatham's Portable Puzzle Collection
+VERSION :1:1
+GAME    :7:Stellar
+PARAMS  :3:6dn
+CPARAMS :3:6dn
+SEED    :1:1
+DESC    :13:cRBgXTbXXpLTd
+NSTATES :1:3
+STATEPOS:1:3
+MOVE    :2:S5
+MOVE    :3:C15

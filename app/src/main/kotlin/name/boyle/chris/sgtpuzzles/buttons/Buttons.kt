@@ -85,16 +85,22 @@ import name.boyle.chris.sgtpuzzles.GameView.Companion.CURSOR_RIGHT
 import name.boyle.chris.sgtpuzzles.GameView.Companion.CURSOR_UP
 import name.boyle.chris.sgtpuzzles.GameView.Companion.MOD_NUM_KEYPAD
 import name.boyle.chris.sgtpuzzles.R
+import name.boyle.chris.sgtpuzzles.backend.ABCD
 import name.boyle.chris.sgtpuzzles.backend.BLACKBOX
+import name.boyle.chris.sgtpuzzles.backend.BOATS
+import name.boyle.chris.sgtpuzzles.backend.BRICKS
 import name.boyle.chris.sgtpuzzles.backend.BRIDGES
 import name.boyle.chris.sgtpuzzles.backend.BackendName
+import name.boyle.chris.sgtpuzzles.backend.CROSSING
 import name.boyle.chris.sgtpuzzles.backend.FILLING
+import name.boyle.chris.sgtpuzzles.backend.FLOW
 import name.boyle.chris.sgtpuzzles.backend.GALAXIES
 import name.boyle.chris.sgtpuzzles.backend.GUESS
 import name.boyle.chris.sgtpuzzles.backend.INERTIA
 import name.boyle.chris.sgtpuzzles.backend.KEEN
 import name.boyle.chris.sgtpuzzles.backend.LIGHTUP
 import name.boyle.chris.sgtpuzzles.backend.LOOPY
+import name.boyle.chris.sgtpuzzles.backend.MATHRAX
 import name.boyle.chris.sgtpuzzles.backend.MINES
 import name.boyle.chris.sgtpuzzles.backend.MOSAIC
 import name.boyle.chris.sgtpuzzles.backend.NET
@@ -104,15 +110,21 @@ import name.boyle.chris.sgtpuzzles.backend.PATTERN
 import name.boyle.chris.sgtpuzzles.backend.PEARL
 import name.boyle.chris.sgtpuzzles.backend.RANGE
 import name.boyle.chris.sgtpuzzles.backend.RECT
+import name.boyle.chris.sgtpuzzles.backend.SALAD
 import name.boyle.chris.sgtpuzzles.backend.SAMEGAME
+import name.boyle.chris.sgtpuzzles.backend.SEISMIC
 import name.boyle.chris.sgtpuzzles.backend.SINGLES
 import name.boyle.chris.sgtpuzzles.backend.SIXTEEN
 import name.boyle.chris.sgtpuzzles.backend.SOLO
+import name.boyle.chris.sgtpuzzles.backend.SOLO_PLUS
+import name.boyle.chris.sgtpuzzles.backend.STELLAR
 import name.boyle.chris.sgtpuzzles.backend.TENTS
 import name.boyle.chris.sgtpuzzles.backend.TOWERS
 import name.boyle.chris.sgtpuzzles.backend.TWIDDLE
 import name.boyle.chris.sgtpuzzles.backend.UNDEAD
+import name.boyle.chris.sgtpuzzles.backend.UNDEAD_PLUS
 import name.boyle.chris.sgtpuzzles.backend.UNEQUAL
+import name.boyle.chris.sgtpuzzles.backend.UNEQUAL_PLUS
 import name.boyle.chris.sgtpuzzles.backend.UNRULY
 import name.boyle.chris.sgtpuzzles.backend.UNTANGLE
 import name.boyle.chris.sgtpuzzles.backend.UsedByJNI
@@ -584,15 +596,21 @@ private fun Arrows(
 }
 
 private val sharedMouseIcons = mapOf(
+    ABCD to Pair(R.drawable.square_corner, null),
     BLACKBOX to Pair(null, R.drawable.square_empty),
+    BOATS to Pair(R.drawable.square_empty, R.drawable.square_filled),
+    BRICKS to Pair(R.drawable.square_empty, R.drawable.square_filled),
     BRIDGES to Pair(R.drawable.line, null),
+    CROSSING to Pair(R.drawable.square_corner, null),
     FILLING to Pair(R.drawable.square_filled, null),
+    FLOW to Pair(R.drawable.square_empty, R.drawable.square_filled),
     GALAXIES to Pair(R.drawable.line, null),
     GUESS to Pair(null, R.drawable.lock),
     INERTIA to Pair(R.drawable.ic_action_solve, null),
     KEEN to Pair(R.drawable.square_corner, null),
     LIGHTUP to Pair(R.drawable.square_circle, R.drawable.square_dot),
     LOOPY to Pair(R.drawable.line, R.drawable.no_line),
+    MATHRAX to Pair(R.drawable.square_corner, null),
     MINES to Pair(R.drawable.square_empty, null),
     MOSAIC to Pair(R.drawable.square_empty, R.drawable.square_filled),
     PALISADE to Pair(R.drawable.line, R.drawable.no_line),
@@ -600,14 +618,20 @@ private val sharedMouseIcons = mapOf(
     PEARL to Pair(R.drawable.line, R.drawable.no_line),
     RANGE to Pair(R.drawable.square_filled, R.drawable.square_dot),
     RECT to Pair(R.drawable.square_empty, R.drawable.no_line),
+    SALAD to Pair(R.drawable.square_corner, null),
     SAMEGAME to Pair(R.drawable.square_dot, R.drawable.square_empty),
+    SEISMIC to Pair(R.drawable.square_corner, null),
     SINGLES to Pair(R.drawable.square_filled, R.drawable.square_circle),
     SOLO to Pair(R.drawable.square_corner, null),
+    SOLO_PLUS to Pair(R.drawable.square_corner, null),
+    STELLAR to Pair(R.drawable.square_corner, null),
     TENTS to Pair(null, R.drawable.square_filled),
     TOWERS to Pair(R.drawable.square_corner, null),
     TWIDDLE to Pair(R.drawable.rotate_left_90, R.drawable.rotate_right_90),
     UNDEAD to Pair(R.drawable.square_corner, null),
+    UNDEAD_PLUS to Pair(R.drawable.square_corner, null),
     UNEQUAL to Pair(R.drawable.square_corner, null),
+    UNEQUAL_PLUS to Pair(R.drawable.square_corner, null),
     UNRULY to Pair(R.drawable.square_empty, R.drawable.square_filled),
 )
 
@@ -624,6 +648,9 @@ private val sharedCharIcons = mapOf(
     SOLO to mapOf('m' to R.drawable.square_corner_123),
     TOWERS to mapOf('m' to R.drawable.square_corner_123),
     UNEQUAL to mapOf('m' to R.drawable.square_corner_123),
+    MATHRAX to mapOf('m' to R.drawable.square_corner_123),
+    SEISMIC to mapOf('m' to R.drawable.square_corner_123),
+    UNEQUAL_PLUS to mapOf('m' to R.drawable.square_corner_123),
 )
 
 @Composable

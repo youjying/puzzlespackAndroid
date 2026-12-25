@@ -1,0 +1,73 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
+"http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=US-ASCII">
+<title>Mathrax</title>
+<link rel="previous" href="flow.html">
+<link rel="ToC" href="index.html">
+<link rel="up" href="index.html">
+<link rel="index" href="docindex.html">
+<link rel="next" href="rome.html">
+<style type="text/css">body { word-wrap: break-word; } body.night { color: #dddddd; background: #000000; } body.night a:link { color: #8888ff; } body.night a:visited { color: #cc88ff; }</style></head>
+<body>
+<p><a href="flow.html">Previous</a> | <a href="index.html">Contents</a> | <a href="docindex.html">Index</a> | <a href="rome.html">Next</a></p>
+<h1><a name="C51"></a>Chapter 51: <a name="i0"></a>Mathrax</h1>
+<p>
+You have a square grid with clues on some of the corners between squares. Fill in the grid with digits from 1 up to the size of the grid, so that no digit appears twice in the same row or column and all the clues are satisfied. A clue is about the four squares around it:
+</p>
+<ul><li>
+&#8216;E&#8217; means that all four digits are even, and &#8216;O&#8217; that they are all odd;
+</li>
+<li>
+&#8216;=&#8217; means that both pairs of diagonally opposite digits are equal;
+</li>
+<li>
+a number with an operation is the result of that operation on each pair of diagonally opposite digits.
+</li>
+</ul>
+<p>
+This implementation is by Lennard Sprong.
+</p>
+<h2><a name="S51.1"></a>51.1 <a name="i1"></a>Mathrax controls</h2>
+<p>
+Left-click in a square to select it, then type a digit to fill it in. Press Backspace or the space bar to clear a square.
+</p>
+<p>
+Right-click in a square and then type a digit to add or remove a pencil mark. Pencil marks are for your own use: the game ignores them.
+</p>
+<p>
+You can also move the selection with the cursor keys, and press Return to switch between entering digits and pencil marks.
+</p>
+<p>
+Pressing &#8216;M&#8217; fills every empty square with all possible pencil marks.
+</p>
+<p>
+(All the actions described in <a href="common.html#S2.1">section 2.1</a> are also available.)
+</p>
+<h2><a name="S51.2"></a>51.2 <a name="i2"></a>Mathrax parameters</h2>
+<p>
+These parameters are available from the &#8216;Custom...&#8217; option on the &#8216;Type&#8217; menu.
+</p>
+<dl><dt>
+<em>Size (s*s)</em>
+</dt>
+<dd>
+Size of the grid in squares.
+</dd>
+<dt>
+<em>Difficulty</em>
+</dt>
+<dd>
+Controls the difficulty of the generated puzzle. Higher difficulties require more complex reasoning.
+</dd>
+<dt>
+<em>Addition</em>, <em>Subtraction</em>, <em>Multiplication</em>, <em>Division</em>, <em>Equality</em> and <em>Even/odd clues</em>
+</dt>
+<dd>
+Choose which kinds of clue can appear. A difference of 0 or a ratio of 1 is always given as an equality clue.
+</dd>
+</dl>
+
+<hr><address></address></body>
+</html>

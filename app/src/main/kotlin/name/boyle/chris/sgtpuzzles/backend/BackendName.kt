@@ -47,7 +47,10 @@ sealed class BackendName(
      * a preference that hides the "M" button that inserts all pencil marks.
      */
     val isLatin by lazy {
-        this in setOf(KEEN, SOLO, TOWERS, UNDEAD, UNEQUAL)
+        this in setOf(
+            ABCD, KEEN, MATHRAX, ROME, SALAD, SEISMIC, SOLO, TOWERS, UNDEAD, UNDEAD_PLUS, UNEQUAL,
+            UNEQUAL_PLUS
+        )
     }
 
     /** How to handle drag and revert for each game. */
@@ -57,21 +60,25 @@ sealed class BackendName(
             // to do the same and don't try to revert anything: if the user tries to swipe in the
             // direction they want to move, it's better to have a move happen towards where they
             // started, so they learn, than to have nothing happen.
-            CUBE, FIFTEEN, FILLING, MOSAIC, NET, TWIDDLE -> UNMODIFIED
+            // Also for games where a drag can't be canceled at all.
+            BRICKS, CLUSTERS, CUBE, FIFTEEN, FILLING, FLOW, MOSAIC, NET, STICKS, TWIDDLE, WALLS ->
+                UNMODIFIED
 
             // For games where a drag can be canceled by going off-screen, do that.
-            DECANT, GALAXIES, MAP, MINES, PATTERN, PEGS, RECT, TENTS, TRACKS, UNTANGLE ->
+            ASCENT, BOATS, DECANT, GALAXIES, MAP, MINES, PATTERN, PEGS, RECT, TENTS, TRACKS,
+            UNTANGLE ->
                 REVERT_OFF_SCREEN
 
             // For games where dragging something off the board would be harmful, revert by
             // dragging back to the start of the drag instead.
-            BRIDGES, GUESS, PEARL, SIGNPOST -> REVERT_TO_START
+            BRIDGES, GUESS, PEARL, ROME, SIGNPOST, SPOKES -> REVERT_TO_START
 
             // For many games with a cursor and no drag facilities, just ignore drags completely.
             // The reason we don't just enable one-finger pan in these games is it would be an
             // inconsistent UI since all the other games can't.
-            BLACKBOX, DOMINOSA, FLIP, FLOOD, INERTIA, KEEN, LIGHTUP, LOOPY, MAGNETS, NETSLIDE,
-            PALISADE, RANGE, SAMEGAME, SINGLES, SIXTEEN, SLANT, SOLO, TOWERS, UNDEAD, UNEQUAL,
+            ABCD, BLACKBOX, CROSSING, DOMINOSA, FLIP, FLOOD, INERTIA, KEEN, LIGHTUP, LOOPY, MAGNETS,
+            MATHRAX, NETSLIDE, PALISADE, RANGE, SALAD, SAMEGAME, SEISMIC, SINGLES, SIXTEEN, SLANT,
+            SOLO, SOLO_PLUS, STELLAR, SUBSETS, TOWERS, UNDEAD, UNDEAD_PLUS, UNEQUAL, UNEQUAL_PLUS,
             UNRULY -> PREVENT
         }
     }

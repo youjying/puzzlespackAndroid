@@ -152,7 +152,7 @@ Version %s"</string>
     <string name="bridgesShowHSummary">Undocumented “solve from here” action</string>
     <string name="unequalShowH">Show “H” in Unequal</string>
     <string name="unequalShowHSummary">Adds all pencil marks, removes “obvious” ones, can solve entire puzzle</string>
-    <string name="latinShowM">Show “M” in Keen, Solo, Towers, Undead, Unequal</string>
+    <string name="latinShowM">Show “M” in games with pencil marks</string>
     <string name="latinShowMSummary">Button to pencil-mark all numbers (can be undone)</string>
     <!--string name="patternShowLengths">Show drag lengths</string>
     <string name="patternShowLengthsSummary">Show number of squares selected</string-->
@@ -200,10 +200,33 @@ Version %s"</string>
     <string name="desc_unequal">Enter digits so every row and column contains exactly one of each digit and the greater-than signs are satisfied.</string>
     <string name="desc_unruly">Colour every square either black or white such that no three consecutive squares, horizontally or vertically, are the same colour, and each row and column contains the same number of black and white squares.</string>
     <string name="desc_untangle">Move points around until no lines cross.</string>
+    <string name="desc_abcd">Fill the grid with letters so that each row and column contains the given number of each letter, and no two identical letters touch.</string>
+    <string name="desc_ascent">Fill in the missing numbers so that each number is next to the one that follows it, diagonals included.</string>
+    <string name="desc_boats">Find the fleet hidden in the grid. Numbers give the boat parts in each row and column, and boats don’t touch each other.</string>
+    <string name="desc_bricks">Shade bricks so that each rests on another shaded one, with never three in a row. Numbers count the shaded bricks around them.</string>
+    <string name="desc_clusters">Colour the grid red and blue. Squares with a dot are next to exactly one square of their own colour, all others to at least two.</string>
+    <string name="desc_crossing">Fit all the listed numbers into the grid, as in a crossword.</string>
+    <string name="desc_flow">Colour squares black or white so that each number has that many black squares around it and the white squares are all connected.</string>
+    <string name="desc_mathrax">Enter digits so every row and column contains exactly one of each digit and each clue holds for the four squares around it.</string>
+    <string name="desc_rome">Place arrows so that following them always leads to a goal, and each area contains no arrow twice.</string>
+    <string name="desc_salad">Enter each character once in every row and column, leaving the other squares empty.</string>
+    <string name="desc_seismic">Fill each area with the numbers from 1 to its size, keeping equal numbers far enough apart.</string>
+    <string name="desc_solo_plus">Solo with extra tools for filling in and tidying up pencil marks, and for highlighting a digit across the grid.</string>
+    <string name="desc_spokes">Draw lines to connect all the hubs into one group. Numbers count the lines at each hub, and lines must not cross.</string>
+    <string name="desc_stellar">Place one star and one cloud in every row and column so that the planets are lit as shown.</string>
+    <string name="desc_sticks">Draw a horizontal or vertical line through every white square. A number on white is the length of its line, and a number on black is how many lines end there.</string>
+    <string name="desc_subsets">Place every set of letters exactly once. A horseshoe between two squares means the set on its closed side is contained in the other.</string>
+    <string name="desc_undead_plus">Undead with more difficulty levels, optional missing clues, and a count of the monsters you have placed.</string>
+    <string name="desc_unequal_plus">Unequal with an extra Dots mode: a black dot means one number is double the other, a white dot means they differ by 1.</string>
+    <string name="desc_walls">Find a path through the maze that enters by one opening, visits every square once and leaves by another.</string>
     <!-- Non-obvious controls generally -->
     <string name="toast_flood">Tap a colour to flood fill from the top left</string>
     <string name="toast_guess">Drag colours into place, then tap smaller pegs when done</string>
     <string name="toast_tracks">Tap two edges of a square to place track</string>
+    <string name="toast_rome">Drag from a square in the direction of the arrow. Long press and drag for a pencil mark</string>
+    <string name="toast_spokes">Drag between hubs to draw a line. Long press and drag to mark that there is none</string>
+    <string name="toast_sticks">Drag inside a square to draw a line</string>
+    <string name="toast_walls">Drag between squares to draw the path. Long press near an edge to place a wall</string>
     <!-- Non-obvious aspects of controls when arrow keys disabled (specifically because left/right mouse buttons hidden), shown in a toast -->
     <string name="toast_no_arrows_dominosa">Long press to mark a divider</string>
     <string name="toast_no_arrows_galaxies">Long press and drag to place an arrow marker</string>
@@ -223,6 +246,21 @@ Version %s"</string>
     <string name="toast_no_arrows_undead">Long press to make a pencil mark</string>
     <string name="toast_no_arrows_unequal">Long press to make a pencil mark</string>
     <string name="toast_no_arrows_unruly">Long press to mark a white square</string>
+    <string name="toast_no_arrows_abcd">Long press to make a pencil mark</string>
+    <string name="toast_no_arrows_crossing">Long press to make a pencil mark</string>
+    <string name="toast_no_arrows_mathrax">Long press to make a pencil mark</string>
+    <string name="toast_no_arrows_salad">Long press to make a pencil mark</string>
+    <string name="toast_no_arrows_seismic">Long press to make a pencil mark</string>
+    <string name="toast_no_arrows_solo_plus">Long press to make a pencil mark</string>
+    <string name="toast_no_arrows_stellar">Long press to make a pencil mark</string>
+    <string name="toast_no_arrows_undead_plus">Long press to make a pencil mark</string>
+    <string name="toast_no_arrows_unequal_plus">Long press to make a pencil mark</string>
+    <string name="toast_no_arrows_ascent">Long press and drag to remove numbers and lines</string>
+    <string name="toast_no_arrows_boats">Long press to place water</string>
+    <string name="toast_no_arrows_bricks">Long press to mark a brick as not shaded</string>
+    <string name="toast_no_arrows_clusters">Long press to make a square red</string>
+    <string name="toast_no_arrows_flow">Long press to mark white squares</string>
+    <string name="toast_no_arrows_subsets">Long press to rule out a letter</string>
     <!-- Everything below here is from C -->
     <!-- Difficulties for most games, in order: -->
     <string name="XxX_X" formatted="false">%dx%d %s</string>

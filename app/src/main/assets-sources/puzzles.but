@@ -3782,6 +3782,877 @@ much difference, difficulty is relative to the size of the puzzle: a
 Hard puzzle with two spare tubes may be easier than an Easy one with
 one.
 
+\C{abcd} \i{ABCD}
+
+\cfg{winhelp-topic}{games.abcd}
+
+You have an empty grid, with rows of numbers along two of its sides.
+Write a letter in every square so that:
+
+\b each number tells you how many times one particular letter appears in
+that row or column;
+
+\b identical letters are never horizontally or vertically adjacent.
+
+This puzzle is also known as \q{ABC-Kombi}. This implementation is by
+Lennard Sprong.
+
+\H{abcd-controls} \I{controls, for ABCD}ABCD controls
+
+Left-click in a square to select it, then type a letter to fill it in.
+Press Backspace or the space bar to clear a square.
+
+Right-click in a square and then type a letter to add or remove a
+pencil mark. Pencil marks are for your own use: the game ignores them.
+
+You can also move the selection with the cursor keys, and press Return
+to switch between entering letters and pencil marks.
+
+Pressing \q{M} fills every empty square with all possible pencil marks.
+
+(All the actions described in \k{common-actions} are also available.)
+
+\H{abcd-parameters} \I{parameters, for ABCD}ABCD parameters
+
+These parameters are available from the \q{Custom...} option on the
+\q{Type} menu.
+
+\dt \e{Width}, \e{Height}
+
+\dd Size of the grid in squares.
+
+\dt \e{Letters}
+
+\dd The number of different letters used in the puzzle.
+
+\dt \e{Remove clues}
+
+\dd Makes the puzzle harder by leaving out some of the numbers.
+
+\dt \e{Allow diagonal touching}
+
+\dd If this is turned off, identical letters can't be diagonally
+adjacent either.
+
+\C{ascent} \i{Ascent}
+
+\cfg{winhelp-topic}{games.ascent}
+
+You have a grid with some numbers in it. Fill in the missing ones, so
+that every number from 1 to the highest appears exactly once, and each
+number is next to the one that follows it. Diagonal neighbours count,
+unless the grid type says otherwise.
+
+In \q{Edges} mode, the grid is surrounded by numbers in arrows. Each
+arrow points along the row, column or diagonal which contains that
+number.
+
+This type of puzzle was invented by Gyora Benedek and is known as
+\q{Hidato} or \q{Hidoku}. The Edges mode is based on \q{1to25} by Jeff
+Widderich. This implementation is by Lennard Sprong.
+
+\H{ascent-controls} \I{controls, for Ascent}Ascent controls
+
+There are three ways to enter a number:
+
+\b Click on a number to highlight it, and then click on or drag to an
+adjacent square to place the next number in the sequence.
+
+\b Click on an empty square and type a number. Press Return or a cursor
+key, or click anywhere, to finish it.
+
+\b In Edges mode, drag from a number on the edge to an empty square in
+its row, column or diagonal.
+
+Right-click or right-drag on numbers to remove them.
+
+You can also draw a path before you know its numbers: left-drag across
+empty squares to draw a line, and right-click or right-drag to remove
+it. When a path contains only one number, its ends show in small
+figures which numbers could go there.
+
+The cursor keys and Return can be used in place of the mouse.
+
+(All the actions described in \k{common-actions} are also available.)
+
+\H{ascent-parameters} \I{parameters, for Ascent}Ascent parameters
+
+These parameters are available from the \q{Custom...} option on the
+\q{Type} menu.
+
+\dt \e{Width}, \e{Height}
+
+\dd Size of the grid in squares.
+
+\dt \e{Always show start and end points}
+
+\dd If this is turned on, the first and last numbers are always given.
+
+\dt \e{Symmetrical clues}
+
+\dd Makes the given numbers form a symmetric pattern. This usually leads
+to easier puzzles.
+
+\dt \e{Grid type}
+
+\dd Rectangle, Rectangle (no diagonals), Hexagon, Honeycomb or Edges.
+
+\dt \e{Difficulty}
+
+\dd Controls the difficulty of the generated puzzle. Higher
+difficulties require more complex reasoning.
+
+\C{boats} \i{Boats}
+
+\cfg{winhelp-topic}{games.boats}
+
+You have a grid, and a fleet of boats hidden in it. The boats can lie
+horizontally or vertically, and never touch each other, not even
+diagonally. The number beside each row and column says how many of its
+squares contain part of a boat. Find all the boats.
+
+Some parts of boats are given. The fleet is listed below the grid, and
+each boat is crossed off when you have found it, which means that it
+must be surrounded by water on all sides.
+
+This puzzle is best known as \q{Battleships}. This implementation is by
+Lennard Sprong.
+
+\H{boats-controls} \I{controls, for Boats}Boats controls
+
+Left-click in a square to place part of a boat. It is drawn as a small
+square until you have filled in its surroundings, after which it takes
+on the right shape. Right-click to place water. You can drag to fill in
+several squares.
+
+You can also move a cursor with the cursor keys, and press Return to
+place part of a boat or the space bar to place water.
+
+(All the actions described in \k{common-actions} are also available.)
+
+\H{boats-parameters} \I{parameters, for Boats}Boats parameters
+
+These parameters are available from the \q{Custom...} option on the
+\q{Type} menu.
+
+\dt \e{Width}, \e{Height}
+
+\dd Size of the grid in squares.
+
+\dt \e{Fleet size}
+
+\dd The length of the longest boat.
+
+\dt \e{Fleet configuration}
+
+\dd How many boats there are of each length, starting from length 1. For
+example, \cq{3,2,1} means three boats of length 1, two of length 2 and
+one of length 3.
+
+\dt \e{Difficulty}
+
+\dd Controls the difficulty of the generated puzzle. Higher
+difficulties require more complex reasoning.
+
+\dt \e{Remove numbers}
+
+\dd Makes the puzzle harder by leaving out some of the numbers.
+
+\C{bricks} \i{Bricks}
+
+\cfg{winhelp-topic}{games.bricks}
+
+You have a wall of bricks, some of which have numbers in them. Shade
+some of the others so that:
+
+\b each shaded brick has at least one shaded brick directly below it,
+unless it is on the bottom row;
+
+\b there are never three or more shaded bricks next to each other in the
+same row;
+
+\b each number says how many of the surrounding bricks are shaded.
+
+Bricks with numbers can't be shaded.
+
+This puzzle was invented by Nikoli under the name \q{Tawamurenga}. This
+implementation is by Lennard Sprong.
+
+\H{bricks-controls} \I{controls, for Bricks}Bricks controls
+
+Left-click on a brick to shade it, and right-click to mark it as not
+shaded. You can drag to fill in several bricks.
+
+You can also move a cursor with the cursor keys, or with 1, 3, 7 and 9
+on the numeric keypad to move diagonally. Press Return to shade a brick
+and the space bar to mark it as not shaded.
+
+(All the actions described in \k{common-actions} are also available.)
+
+\H{bricks-parameters} \I{parameters, for Bricks}Bricks parameters
+
+These parameters are available from the \q{Custom...} option on the
+\q{Type} menu.
+
+\dt \e{Width}, \e{Height}
+
+\dd Size of the grid in squares.
+
+\dt \e{Difficulty}
+
+\dd Controls the difficulty of the generated puzzle. Higher
+difficulties require more complex reasoning.
+
+(At the Tricky level you will sometimes be given a puzzle which is only
+of Normal difficulty.)
+
+\C{clusters} \i{Clusters}
+
+\cfg{winhelp-topic}{games.clusters}
+
+You have a grid in which some of the squares are coloured and contain a
+dot. Colour every other square red or blue, so that:
+
+\b every square with a dot is next to exactly one square of its own
+colour;
+
+\b every square without a dot is next to at least two squares of its own
+colour.
+
+This puzzle was invented by Inaba Naoki. This implementation is by
+Lennard Sprong.
+
+\H{clusters-controls} \I{controls, for Clusters}Clusters controls
+
+Left-click in a square to make it blue, and right-click to make it red.
+You can drag to fill in several squares.
+
+You can also move a cursor with the cursor keys, and press Return for
+blue or the space bar for red.
+
+(All the actions described in \k{common-actions} are also available.)
+
+\H{clusters-parameters} \I{parameters, for Clusters}Clusters parameters
+
+These parameters are available from the \q{Custom...} option on the
+\q{Type} menu.
+
+\dt \e{Width}, \e{Height}
+
+\dd Size of the grid in squares.
+
+\C{crossing} \i{Crossing}
+
+\cfg{winhelp-topic}{games.crossing}
+
+You have an empty crossword grid and a list of numbers. Write one digit
+in each white square, so that every number in the list appears exactly
+once in the grid, reading either across or down.
+
+Numbers which you have placed are greyed out in the list.
+
+This puzzle was invented by Nikoli under the name \q{Nansuke}, and is
+also known as \q{Number Skeleton}. This implementation is by Lennard
+Sprong.
+
+\H{crossing-controls} \I{controls, for Crossing}Crossing controls
+
+Left-click in a square to select it, then type a digit to fill it in.
+Press Backspace or the space bar to clear a square.
+
+Right-click in a square and then type a digit to add or remove a
+pencil mark. Pencil marks are for your own use: the game ignores them.
+
+You can also move the selection with the cursor keys, and press Return
+to switch between entering digits and pencil marks.
+
+(All the actions described in \k{common-actions} are also available.)
+
+\H{crossing-parameters} \I{parameters, for Crossing}Crossing parameters
+
+These parameters are available from the \q{Custom...} option on the
+\q{Type} menu.
+
+\dt \e{Width}, \e{Height}
+
+\dd Size of the grid in squares.
+
+\dt \e{Symmetric walls}
+
+\dd Makes the black squares form a symmetric pattern.
+
+\C{flow} \i{Flow}
+
+\cfg{winhelp-topic}{games.flow}
+
+You have a grid with numbers on some of its corners. Colour every square
+either black or white, so that:
+
+\b each number says how many of the squares around that corner are black;
+
+\b the white squares form a single area, connected horizontally and
+vertically.
+
+This puzzle is also known as \q{Creek}. This implementation is by
+Steffen Bauer.
+
+\H{flow-controls} \I{controls, for Flow}Flow controls
+
+Left-click in a square to make it black, and right-click to make it
+white. Click again to change it back. You can drag to fill in several
+squares.
+
+You can also move a cursor with the cursor keys, and press Return for
+black or the space bar for white.
+
+(All the actions described in \k{common-actions} are also available.)
+
+\H{flow-parameters} \I{parameters, for Flow}Flow parameters
+
+These parameters are available from the \q{Custom...} option on the
+\q{Type} menu.
+
+\dt \e{Width}, \e{Height}
+
+\dd Size of the grid in squares.
+
+\dt \e{Difficulty}
+
+\dd Controls the difficulty of the generated puzzle. Higher
+difficulties require more complex reasoning.
+
+\C{mathrax} \i{Mathrax}
+
+\cfg{winhelp-topic}{games.mathrax}
+
+You have a square grid with clues on some of the corners between
+squares. Fill in the grid with digits from 1 up to the size of the grid,
+so that no digit appears twice in the same row or column and all the
+clues are satisfied. A clue is about the four squares around it:
+
+\b \q{E} means that all four digits are even, and \q{O} that they are all
+odd;
+
+\b \q{=} means that both pairs of diagonally opposite digits are equal;
+
+\b a number with an operation is the result of that operation on each
+pair of diagonally opposite digits.
+
+This implementation is by Lennard Sprong.
+
+\H{mathrax-controls} \I{controls, for Mathrax}Mathrax controls
+
+Left-click in a square to select it, then type a digit to fill it in.
+Press Backspace or the space bar to clear a square.
+
+Right-click in a square and then type a digit to add or remove a
+pencil mark. Pencil marks are for your own use: the game ignores them.
+
+You can also move the selection with the cursor keys, and press Return
+to switch between entering digits and pencil marks.
+
+Pressing \q{M} fills every empty square with all possible pencil marks.
+
+(All the actions described in \k{common-actions} are also available.)
+
+\H{mathrax-parameters} \I{parameters, for Mathrax}Mathrax parameters
+
+These parameters are available from the \q{Custom...} option on the
+\q{Type} menu.
+
+\dt \e{Size (s*s)}
+
+\dd Size of the grid in squares.
+
+\dt \e{Difficulty}
+
+\dd Controls the difficulty of the generated puzzle. Higher
+difficulties require more complex reasoning.
+
+\dt \e{Addition}, \e{Subtraction}, \e{Multiplication}, \e{Division},
+\e{Equality} and \e{Even/odd clues}
+
+\dd Choose which kinds of clue can appear. A difference of 0 or a ratio
+of 1 is always given as an equality clue.
+
+\C{rome} \i{Rome}
+
+\cfg{winhelp-topic}{games.rome}
+
+You have a grid divided into areas, with arrows in some of the squares
+and one or more circles, which are the goals. Put an arrow in every
+empty square, so that:
+
+\b no area contains the same arrow twice;
+
+\b if you follow the arrows from any square, you end up at a goal.
+
+This puzzle was invented by Nikoli under the name \q{Roma}. This
+implementation is by Lennard Sprong.
+
+\H{rome-controls} \I{controls, for Rome}Rome controls
+
+To place an arrow, press the left mouse button in a square and drag in
+the direction of the arrow. Drag with the right button to place a pencil
+mark instead.
+
+You can also move a cursor with the cursor keys. Press Return and then a
+cursor key to place an arrow, or the space bar and then a cursor key for
+a pencil mark. The arrows on the numeric keypad place an arrow directly.
+
+Pressing \q{M} fills every empty square with all possible pencil marks.
+Pressing \q{H} does the same, but leaves out those which would point off
+the grid or into an opposing arrow, or which are already used in the
+area.
+
+(All the actions described in \k{common-actions} are also available.)
+
+\H{rome-parameters} \I{parameters, for Rome}Rome parameters
+
+These parameters are available from the \q{Custom...} option on the
+\q{Type} menu.
+
+\dt \e{Width}, \e{Height}
+
+\dd Size of the grid in squares.
+
+\dt \e{Difficulty}
+
+\dd Controls the difficulty of the generated puzzle. Higher
+difficulties require more complex reasoning.
+
+\C{salad} \i{Salad}
+
+\cfg{winhelp-topic}{games.salad}
+
+You have a square grid. Put characters in some of its squares, so that
+each character appears exactly once in every row and column. The other
+squares stay empty. There are two versions:
+
+\b In \q{ABC End View}, a letter outside the grid is the first one you
+would see when looking along that row or column from there.
+
+\b In \q{Number Ball}, squares with a ball must contain a number, and
+squares with a cross must stay empty.
+
+Number Ball was invented by Inaba Naoki. This implementation is by
+Lennard Sprong.
+
+\H{salad-controls} \I{controls, for Salad}Salad controls
+
+Left-click in a square to select it, then type a character to fill it in.
+Press Backspace or the space bar to clear a square.
+
+Right-click in a square and then type a character to add or remove a
+pencil mark. Pencil marks are for your own use: the game ignores them.
+
+You can also move the selection with the cursor keys, and press Return
+to switch between entering characters and pencil marks.
+
+Press \q{X} to mark a square as empty, or \q{O} to mark it as not empty
+when you don't know yet what goes there. \q{X} can be used as a pencil
+mark as well.
+
+Pressing \q{M} fills every empty square with all possible pencil marks.
+
+(All the actions described in \k{common-actions} are also available.)
+
+\H{salad-parameters} \I{parameters, for Salad}Salad parameters
+
+These parameters are available from the \q{Custom...} option on the
+\q{Type} menu.
+
+\dt \e{Game mode}
+
+\dd Choose between ABC End View and Number Ball.
+
+\dt \e{Size (s*s)}
+
+\dd Size of the grid in squares.
+
+\dt \e{Symbols}
+
+\dd The number of different characters. This must be lower than the size
+of the grid.
+
+\dt \e{Difficulty}
+
+\dd Controls the difficulty of the generated puzzle. Higher
+difficulties require more complex reasoning.
+
+\C{seismic} \i{Seismic}
+
+\cfg{winhelp-topic}{games.seismic}
+
+You have a grid divided into areas. Fill in the grid with numbers, so
+that an area of N squares contains every number from 1 to N once, and:
+
+\b in Seismic mode, two equal numbers N in the same row or column have at
+least N other squares between them;
+
+\b in Tectonic mode, two equal numbers are never adjacent, not even
+diagonally.
+
+Seismic mode is also known as \q{Hakyuu} or \q{Ripple Effect}, and was
+invented by Nikoli. Tectonic mode is also known as \q{Suguru}. This
+implementation is by Lennard Sprong.
+
+\H{seismic-controls} \I{controls, for Seismic}Seismic controls
+
+Left-click in a square to select it, then type a number to fill it in.
+Press Backspace or the space bar to clear a square.
+
+Right-click in a square and then type a number to add or remove a
+pencil mark. Pencil marks are for your own use: the game ignores them.
+
+You can also move the selection with the cursor keys, and press Return
+to switch between entering numbers and pencil marks.
+
+Pressing \q{M} fills every empty square with all possible pencil marks.
+
+(All the actions described in \k{common-actions} are also available.)
+
+\H{seismic-parameters} \I{parameters, for Seismic}Seismic parameters
+
+These parameters are available from the \q{Custom...} option on the
+\q{Type} menu.
+
+\dt \e{Width}, \e{Height}
+
+\dd Size of the grid in squares.
+
+\dt \e{Difficulty}
+
+\dd Controls the difficulty of the generated puzzle. Higher
+difficulties require more complex reasoning.
+
+\dt \e{Game mode}
+
+\dd Choose between Seismic and Tectonic mode.
+
+\C{soloplus} \i{Solo+}
+
+\cfg{winhelp-topic}{games.soloplus}
+
+Solo+ is a version of Solo (see \k{solo}) with some additions to make it
+less laborious to play. The rules are the same.
+
+It is by Steffen Bauer, based on Simon Tatham's Solo.
+
+\H{soloplus-controls} \I{controls, for Solo+}Solo+ controls
+
+Solo+ is controlled in the same way as Solo, with these additions:
+
+\b Pressing \q{+} fills in all possible pencil marks.
+
+\b Pressing \q{-} removes the pencil marks which are ruled out by a
+number elsewhere in the same row, column or block.
+
+\b Pressing a number while no square is selected highlights every square
+which contains that number, either filled in or as a pencil mark.
+Left-clicking in a highlighted square then fills in the number, and
+right-clicking removes the pencil mark.
+
+(All the actions described in \k{common-actions} are also available.)
+
+\H{soloplus-parameters} \I{parameters, for Solo+}Solo+ parameters
+
+These parameters are available from the \q{Custom...} option on the
+\q{Type} menu.
+
+Solo+ has all the parameters of Solo (see \k{solo-parameters}), and one
+more:
+
+\dt \e{Manual (fillable empty grid)}
+
+\dd Starts with an empty grid, so that you can copy in a puzzle from
+elsewhere. Type in its numbers, and then click outside the grid. The
+numbers become fixed clues, and you can start solving. \q{Solve} doesn't
+work until you have done this.
+
+\C{spokes} \i{Spokes}
+
+\cfg{winhelp-topic}{games.spokes}
+
+You have a grid of hubs, each with a number and some points on its edge.
+Draw lines between the hubs, so that:
+
+\b lines only start and end at the points on the hubs;
+
+\b each number says how many lines are connected to that hub;
+
+\b lines don't cross each other;
+
+\b all the hubs are connected in a single group.
+
+This implementation is by Lennard Sprong.
+
+\H{spokes-controls} \I{controls, for Spokes}Spokes controls
+
+Drag from one hub to another with the left mouse button to draw or remove
+a line. Drag with the right button to mark that there is no line there.
+
+You can also move a cursor over the points with the cursor keys, and
+press Return to draw a line or the space bar to mark a point as unused.
+
+(All the actions described in \k{common-actions} are also available.)
+
+\H{spokes-parameters} \I{parameters, for Spokes}Spokes parameters
+
+These parameters are available from the \q{Custom...} option on the
+\q{Type} menu.
+
+\dt \e{Width}, \e{Height}
+
+\dd Size of the grid in squares.
+
+\dt \e{Difficulty}
+
+\dd Controls the difficulty of the generated puzzle. Higher
+difficulties require more complex reasoning.
+
+\C{stellar} \i{Stellar}
+
+\cfg{winhelp-topic}{games.stellar}
+
+You have a grid with some planets in it, parts of which may be lit. Place
+stars and clouds in the grid, so that:
+
+\b every row and column contains exactly one star and one cloud;
+
+\b the sides of the planets which are shown as lit are exactly those lit
+by a star. A star lights up the planets in its own row and column, but
+its light can't get past a cloud.
+
+This puzzle is also known as \q{Sternenhaufen}. This implementation is by
+Steffen Bauer.
+
+\H{stellar-controls} \I{controls, for Stellar}Stellar controls
+
+Left-click in a square to select it, then press \q{S} or 1 to place a
+star, \q{C} or 2 for a cloud, and \q{X} or 3 for a cross, which marks the
+square as empty. Press \q{E}, 0 or Backspace to clear the square.
+
+Right-click in a square first to do the same with pencil marks.
+
+You can also move the selection with the cursor keys, and press Return to
+switch to pencil marks and back.
+
+(All the actions described in \k{common-actions} are also available.)
+
+\H{stellar-parameters} \I{parameters, for Stellar}Stellar parameters
+
+These parameters are available from the \q{Custom...} option on the
+\q{Type} menu.
+
+\dt \e{Size}
+
+\dd Size of the grid in squares.
+
+\dt \e{Difficulty}
+
+\dd Controls the difficulty of the generated puzzle. Higher
+difficulties require more complex reasoning.
+
+\C{sticks} \i{Sticks}
+
+\cfg{winhelp-topic}{games.sticks}
+
+You have a grid with some black squares. Draw a horizontal or vertical
+line through the centre of every other square. Lines in adjacent squares
+join up into longer ones when they point at each other. The lines must
+follow these rules:
+
+\b a number in a white square is the length of the line through it;
+
+\b a line never passes through more than one number;
+
+\b a number in a black square says how many lines end at that square.
+
+This puzzle was invented by Nikoli under the name \q{Tatebo-Yokobo}. This
+implementation is by Lennard Sprong.
+
+\H{sticks-controls} \I{controls, for Sticks}Sticks controls
+
+Drag horizontally or vertically inside a square to draw a line. You can
+also left-click in a square for a vertical line and right-click for a
+horizontal one.
+
+You can also move a cursor with the cursor keys, and press Return for a
+vertical line or the space bar for a horizontal one.
+
+(All the actions described in \k{common-actions} are also available.)
+
+\H{sticks-parameters} \I{parameters, for Sticks}Sticks parameters
+
+These parameters are available from the \q{Custom...} option on the
+\q{Type} menu.
+
+\dt \e{Width}, \e{Height}
+
+\dd Size of the grid in squares.
+
+\dt \e{%age of black squares}
+
+\dd Rough percentage of black squares in the grid.
+
+\dt \e{Symmetry}
+
+\dd The symmetry of the black squares in the grid.
+
+\C{subsets} \i{Subsets}
+
+\cfg{winhelp-topic}{games.subsets}
+
+You have a grid and a list of sets of letters. Put every set in the grid
+exactly once. Some of the sets are given.
+
+\b A horseshoe symbol between two squares means that the set on its open
+side contains all the letters of the set on its closed side.
+
+\b All possible horseshoe symbols are shown. So if there is none between
+two adjacent squares, each of the two sets contains a letter which the
+other one doesn't.
+
+This puzzle was invented by Inaba Naoki. This implementation is by
+Lennard Sprong.
+
+\H{subsets-controls} \I{controls, for Subsets}Subsets controls
+
+Every letter has a fixed position within its square. Left-click there to
+add the letter to the set, and right-click to rule it out.
+
+You can also move a cursor with the cursor keys, and press Return to add
+a letter or the space bar to rule it out.
+
+(All the actions described in \k{common-actions} are also available.)
+
+\C{undeadplus} \i{Undead+}
+
+\cfg{winhelp-topic}{games.undeadplus}
+
+Undead+ is an extended version of Undead (see \k{undead}), with the same
+rules. It has a different puzzle generator with more difficulty levels,
+can leave out some of the clues, and shows how many monsters of each kind
+you have placed.
+
+It is by Steffen Bauer.
+
+\H{undeadplus-controls} \I{controls, for Undead+}Undead+ controls
+
+Undead+ is controlled in the same way as Undead (see
+\k{undead-controls}).
+
+(All the actions described in \k{common-actions} are also available.)
+
+\H{undeadplus-parameters} \I{parameters, for Undead+}Undead+ parameters
+
+These parameters are available from the \q{Custom...} option on the
+\q{Type} menu.
+
+\dt \e{Width}, \e{Height}
+
+\dd Size of the grid in squares.
+
+\dt \e{Difficulty}
+
+\dd Controls the difficulty of the generated puzzle. Higher
+difficulties require more complex reasoning.
+
+\dt \e{Strip clues}
+
+\dd Makes the puzzle harder by leaving out some of the numbers around the
+grid.
+
+\C{unequalplus} \i{Unequal+}
+
+\cfg{winhelp-topic}{games.unequalplus}
+
+Unequal+ is a version of Unequal (see \k{unequal}) with an extra mode
+called \q{Dots}. As in Unequal, fill in the grid so that each number
+appears once in every row and column. In Dots mode, the clues are:
+
+\b a black dot between two squares means that one of the numbers is
+double the other;
+
+\b a white dot means that the numbers differ by 1;
+
+\b no dot means that neither is the case.
+
+The numbers 1 and 2 fit both kinds of dot, so there can be either one
+between them.
+
+The Dots mode is also known as \q{Kropki}. It is by Steffen Bauer, based
+on James Harvey's Unequal.
+
+\H{unequalplus-controls} \I{controls, for Unequal+}Unequal+ controls
+
+Unequal+ is controlled in the same way as Unequal (see
+\k{unequal-controls}).
+
+(All the actions described in \k{common-actions} are also available.)
+
+\H{unequalplus-parameters} \I{parameters, for Unequal+}Unequal+ parameters
+
+These parameters are available from the \q{Custom...} option on the
+\q{Type} menu.
+
+\dt \e{Mode}
+
+\dd Choose between Unequal, Adjacent and Dots.
+
+\dt \e{Size (s*s)}
+
+\dd Size of the grid in squares.
+
+\dt \e{Difficulty}
+
+\dd Controls the difficulty of the generated puzzle. Higher
+difficulties require more complex reasoning.
+
+\C{walls} \i{Walls}
+
+\cfg{winhelp-topic}{games.walls}
+
+You have a grid of squares with walls between some of them. Find a path
+through the maze, so that:
+
+\b it enters the grid through one opening in the outer wall and leaves
+through another;
+
+\b it visits every square exactly once;
+
+\b it doesn't pass through any walls.
+
+This puzzle is also known as \q{Alcazar}. This implementation is by
+Steffen Bauer.
+
+\H{walls-controls} \I{controls, for Walls}Walls controls
+
+Left-click near the edge between two squares, or drag from one square to
+the next, to draw part of the path. Right-click near an edge to place a
+wall there, as a reminder that the path can't pass. Do the same again to
+remove it.
+
+You can also move a cursor with the cursor keys. Hold down Ctrl while
+moving to draw the path, or Shift to place a wall.
+
+(All the actions described in \k{common-actions} are also available.)
+
+\H{walls-parameters} \I{parameters, for Walls}Walls parameters
+
+These parameters are available from the \q{Custom...} option on the
+\q{Type} menu.
+
+\dt \e{Width}, \e{Height}
+
+\dd Size of the grid in squares.
+
+\dt \e{Difficulty}
+
+\dd Controls the difficulty of the generated puzzle. Higher
+difficulties require more complex reasoning.
+
 \A{licence} \I{MIT licence}\ii{Licence}
 
 This software is \i{copyright} 2004-2024 Simon Tatham.
