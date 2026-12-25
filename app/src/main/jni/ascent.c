@@ -1011,9 +1011,9 @@ static int solver_proximity_simple(struct solver_scratch *scratch)
 		i = scratch->positions[n];
 		if(i < 0) continue;
 		
-		if(n > 0 && scratch->positions[n-1] == CELL_NONE)
+		if(n > 0 && scratch->positions[n-1] < 0)
 			ret += solver_near(scratch, i, n-1, 1);
-		if(n < end-1 && scratch->positions[n+1] == CELL_NONE)
+		if(n < end-1 && scratch->positions[n+1] < 0)
 			ret += solver_near(scratch, i, n+1, 1);
 	}
 	
@@ -1034,13 +1034,13 @@ static int solver_proximity_full(struct solver_scratch *scratch)
 		if(i < 0) continue;
 		
 		n2 = n-1;
-		while(n2 >= 0 && scratch->positions[n2] == CELL_NONE)
+		while(n2 >= 0 && scratch->positions[n2] < 0)
 		{
 			ret += solver_near(scratch, i, n2, abs(n-n2));
 			n2--;
 		}
 		n2 = n+1;
-		while(n2 <= end-1 && scratch->positions[n2] == CELL_NONE)
+		while(n2 <= end-1 && scratch->positions[n2] < 0)
 		{
 			ret += solver_near(scratch, i, n2, abs(n-n2));
 			n2++;
@@ -1121,6 +1121,20 @@ static void solver_initialize_path(struct solver_scratch *scratch)
 	solver_debug_path(scratch);
 }
 
+/* 
+ * Path flag for the direction from i1 to i2, or 0 if they aren't adjacent,
+ * which can happen if the clues contradict each other.
+ */
+static int solver_direction_flag(cell i1, cell i2, int w, const ascent_movement *movement)
+{
+	int dir = ascent_find_direction(i1, i2, w, movement);
+	return dir < 0 ? 0 : 1 << dir;
+}
+
+/* 
+ * A number which occurs more than once in the clues has the position
+ * CELL_MULTIPLE. Like CELL_NONE, that isn't a valid index.
+ */
 static int solver_update_path(struct solver_scratch *scratch)
 {
 	int w = scratch->w, h = scratch->h, s = w*h, end = scratch->end;
@@ -1134,7 +1148,7 @@ static int solver_update_path(struct solver_scratch *scratch)
 	 */
 	ib = scratch->positions[0];
 	ic = scratch->positions[end];
-	if (!scratch->found_endpoints && ib != CELL_NONE && ic != CELL_NONE)
+	if (!scratch->found_endpoints && ib >= 0 && ic >= 0)
 	{
 		scratch->found_endpoints = true;
 		ret++;
@@ -1150,15 +1164,15 @@ static int solver_update_path(struct solver_scratch *scratch)
 	 * set the path of the first number to point to the second number. 
 	 */
 	i = scratch->positions[1];
-	if (i != CELL_NONE && ib != CELL_NONE && !(scratch->path[ib] & FLAG_COMPLETE))
+	if (i >= 0 && ib >= 0 && !(scratch->path[ib] & FLAG_COMPLETE))
 	{
-		scratch->path[ib] = (1 << ascent_find_direction(ib, i, w, scratch->movement)) | FLAG_ENDPOINT;
+		scratch->path[ib] = solver_direction_flag(ib, i, w, scratch->movement) | FLAG_ENDPOINT;
 	}
 	/* Do the same for the last number pointing to the penultimate number. */
 	i = scratch->positions[end - 1];
-	if (i != CELL_NONE && ic != CELL_NONE && !(scratch->path[ic] & FLAG_COMPLETE))
+	if (i >= 0 && ic >= 0 && !(scratch->path[ic] & FLAG_COMPLETE))
 	{
-		scratch->path[ic] = (1 << ascent_find_direction(ic, i, w, scratch->movement)) | FLAG_ENDPOINT;
+		scratch->path[ic] = solver_direction_flag(ic, i, w, scratch->movement) | FLAG_ENDPOINT;
 	}
 
 	/* 
@@ -1168,14 +1182,14 @@ static int solver_update_path(struct solver_scratch *scratch)
 	for (n = 1; n <= end-1; n++)
 	{
 		i = scratch->positions[n];
-		if (i == CELL_NONE || scratch->path[i] & FLAG_COMPLETE) continue;
+		if (i < 0 || scratch->path[i] & FLAG_COMPLETE) continue;
 
 		ib = scratch->positions[n-1];
 		ic = scratch->positions[n+1];
-		if (ib == CELL_NONE || ic == CELL_NONE) continue;
+		if (ib < 0 || ic < 0) continue;
 
-		scratch->path[i] = 1 << ascent_find_direction(i, ib, w, scratch->movement);
-		scratch->path[i] |= 1 << ascent_find_direction(i, ic, w, scratch->movement);
+		scratch->path[i] = solver_direction_flag(i, ib, w, scratch->movement);
+		scratch->path[i] |= solver_direction_flag(i, ic, w, scratch->movement);
 	}
 
 	for (i = 0; i < s; i++)
