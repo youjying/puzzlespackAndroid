@@ -1527,6 +1527,8 @@ static void decode_ui(game_ui *ui, const char *encoding,
 {
     int p = 0;
     sscanf(encoding, "D%d%n", &ui->deaths, &p);
+    if (ui->deaths < 0)
+        ui->deaths = 0;                /* damaged save file */
 }
 
 static bool game_changed_state(game_ui *ui, const game_state *oldstate,
@@ -1700,6 +1702,8 @@ static game_state *execute_move(const game_state *state, const char *move)
 	 * grid but merely set up a stored solution path.
 	 */
         if (move[1] == '\0') return NULL; /* Solution must be non-empty. */
+        if (move[1 + strspn(move+1, "01234567")])
+            return NULL;               /* ... and consist of directions. */
 	ret = dup_game(state);
 	install_new_solution(ret, move);
 	return ret;

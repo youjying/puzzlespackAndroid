@@ -2290,12 +2290,16 @@ static char *interpret_move(const game_state *state, game_ui *ui,
 
     if (IS_MOUSE_DRAG(button)) {
         ui->cursor_active = false;
+        if (!INGRID(state, ui->drag_sx, ui->drag_sy))
+            return MOVE_UI_UPDATE;     /* drag started off grid */
         update_ui_drag(state, ui, gx, gy);
         return MOVE_UI_UPDATE;
     }
 
     if (IS_MOUSE_RELEASE(button)) {
         ui->cursor_active = false;
+        if (!INGRID(state, ui->drag_sx, ui->drag_sy))
+            return MOVE_UI_UPDATE;     /* drag started off grid */
         if (ui->dragging &&
             (ui->drag_sx != ui->drag_ex || ui->drag_sy != ui->drag_ey)) {
             game_state *dragged = copy_and_apply_drag(state, ui);
@@ -2491,7 +2495,7 @@ static void game_compute_size(const game_params *params, int tilesize,
     struct {
         int sz6, border;
     } ads, *ds = &ads;
-    ads.sz6 = tilesize/6;
+    ads.sz6 = max(tilesize/6, 1);
     ads.border = MAX_BORDER;
     /*
      * Allow a reduced border at small tile sizes because the steps
@@ -2507,7 +2511,7 @@ static void game_compute_size(const game_params *params, int tilesize,
 static void game_set_size(drawing *dr, game_drawstate *ds,
                           const game_params *params, int tilesize)
 {
-    ds->sz6 = tilesize/6;
+    ds->sz6 = max(tilesize/6, 1);
     ds->border = MAX_BORDER;
     if (ds->border <= 5)
         ds->border = min(tilesize % 6, MAX_BORDER);

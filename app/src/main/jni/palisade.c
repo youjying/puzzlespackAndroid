@@ -828,7 +828,9 @@ static char *solve_game(const game_state *state, const game_state *currstate,
     int w = state->shared->params.w, h = state->shared->params.h, wh = w*h;
     borderflag *move;
 
-    if (aux) return dupstr(aux);
+    /* In a damaged save file, aux might not fit the grid. */
+    if (aux && aux[0] == 'S' && (int)strlen(aux) == wh + 1)
+        return dupstr(aux);
 
     snewa(move, wh + 2);
 

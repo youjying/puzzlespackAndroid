@@ -1984,6 +1984,12 @@ static void set_prefs(game_ui *ui, const config_item *cfg)
 static bool game_changed_state(game_ui *ui, const game_state *oldstate,
                                const game_state *newstate)
 {
+    /*
+     * Cancel any drag in progress. It was only checked against the
+     * marks in the old state, and Undo or Redo might have put one in
+     * its way.
+     */
+    ui->ndragcoords = -1;
     return newstate->completed && !newstate->used_solve && oldstate && !oldstate->completed;
 }
 
@@ -2361,6 +2367,33 @@ static char *interpret_move(const game_state *state, game_ui *ui,
     return MOVE_UNUSED;
 }
 
+/*
+ * Check that every line and mark is recorded in the squares on both
+ * sides of it. A damaged save file could break that.
+ */
+static bool edges_consistent(const game_state *state)
+{
+    int w = state->shared->w, h = state->shared->h, x, y, d;
+
+    for (y = 0; y < h; y++)
+        for (x = 0; x < w; x++)
+            for (d = 1; d <= 8; d += d) {
+                int x2 = x + DX(d), y2 = y + DY(d);
+                bool line = state->lines[y*w+x] & d;
+                bool mark = state->marks[y*w+x] & d;
+
+                if (!line && !mark)
+                    continue;
+                if (!INGRID(state, x2, y2))
+                    return false;
+                if (line && !(state->lines[y2*w+x2] & F(d)))
+                    return false;
+                if (mark && !(state->marks[y2*w+x2] & F(d)))
+                    return false;
+            }
+    return true;
+}
+
 static game_state *execute_move(const game_state *state, const char *move)
 {
     int w = state->shared->w, h = state->shared->h;
@@ -2421,6 +2454,7 @@ static game_state *execute_move(const game_state *state, const char *move)
             goto badmove;
     }
 
+    if (!edges_consistent(ret)) goto badmove;
     if (!check_completion(ret, true)) goto badmove;
 
     return ret;

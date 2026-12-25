@@ -537,7 +537,8 @@ static bool game_changed_state(game_ui *ui, const game_state *oldstate,
     int i;
 
     if (newstate->next_go < oldstate->next_go) {
-        sfree(ui->hint);
+        if (ui->hint)
+            free_pegrow(ui->hint);
         ui->hint = NULL;
     }
 
@@ -640,6 +641,10 @@ static void set_peg(const game_params *params, game_ui *ui, int peg, int col)
 {
     ui->curr_pegs->pegs[peg] = col;
     ui->markable = is_markable(params, ui->curr_pegs);
+    /* The cursor can only be on the hint area while the guess can be
+     * submitted. */
+    if (!ui->markable && ui->peg_cur == params->npegs)
+        ui->peg_cur = 0;
 }
 
 static int mark_pegs(pegrow guess, const pegrow solution, int ncols)
@@ -972,6 +977,8 @@ static char *interpret_move(const game_state *from, game_ui *ui,
             ui->peg_cur++;
         ret = MOVE_UI_UPDATE;
     } else if (button == 'D' || button == 'd' || button == '\b') {
+        if (ui->peg_cur == from->params.npegs)
+            return MOVE_NO_EFFECT;     /* no peg under the cursor */
         if (!ui->display_cur || ui->curr_pegs->pegs[ui->peg_cur] != 0) {
             ui->display_cur = true;
             set_peg(&from->params, ui, ui->peg_cur, 0);
