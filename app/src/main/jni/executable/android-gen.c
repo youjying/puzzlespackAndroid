@@ -4,7 +4,23 @@
 #include "../puzzles.h"
 #include "../android.h"
 
-#define USAGE "Usage: puzzles-gen gamename [params | --seed seed | --desc desc]\n"
+#define USAGE "Usage: puzzles-gen gamename [params | - | --seed seed | --desc desc]\n"
+
+/* Params that are too long for a command line come on standard input. */
+static char *read_stdin(void) {
+	size_t len = 0, size = 65536;
+	char *buf = snewn(size + 1, char);
+	ssize_t got;
+	while ((got = read(0, buf + len, size - len)) > 0) {
+		len += got;
+		if (len == size) {
+			size *= 2;
+			buf = sresize(buf, size + 1, char);
+		}
+	}
+	buf[len] = '\0';
+	return buf;
+}
 
 void serialise_write(__attribute__((unused)) void *ctx, const void *buf, int len) {
 	write(1, buf, (size_t) len);
@@ -41,7 +57,11 @@ int main(int argc, const char *argv[]) {
 
 	const char* error = NULL;
 	game_params *params = NULL;
-	if (defmode == DEF_PARAMS) {
+	if (argc == 3 && !strcmp(argv[2], "-")) {
+		char *tmp = read_stdin();
+		params = params_from_str(thegame, tmp, &error);
+		sfree(tmp);
+	} else if (defmode == DEF_PARAMS) {
 		params = params_from_str(thegame, (argc >= 3 && strlen(argv[2]) > 0) ? argv[2] : NULL, &error);
 	} else {
 		char *tmp = dupstr(argv[3]);

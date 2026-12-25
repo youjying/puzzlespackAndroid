@@ -17,6 +17,7 @@ import name.boyle.chris.sgtpuzzles.config.PrefsConstants.PUZZLESGEN_CLEANUP_DONE
 import java.io.File
 import java.io.IOException
 import java.util.Objects
+import java.util.concurrent.ExecutionException
 import java.util.concurrent.Executors
 import java.util.concurrent.Future
 
@@ -43,14 +44,20 @@ class GameGenerator {
         future = executor.submit {
             val generated: String
             try {
-                val process = startGameGenProcess(appInfo, args)
-                process.outputStream.close()
+                // Only a SudokuPad puzzle can be too long for a command line
+                val tooLong = args.last().takeIf { args.size == 2 && it.length > MAX_ARG }
+                val process = startGameGenProcess(
+                    appInfo, if (tooLong == null) args else args.dropLast(1) + "-"
+                )
+                process.outputStream.use { if (tooLong != null) it.write(tooLong.toByteArray()) }
                 val exitStatus: Int
                 val stderr: String
+                // Read as it runs: it can't finish if it fills the pipe, and a SudokuPad puzzle might
+                val output = executor.submit<String> { readAllOf(process.inputStream) }
                 try {
                     exitStatus = process.waitFor()
                     if (future.isCancelled) return@submit
-                    generated = readAllOf(process.inputStream)
+                    generated = output.get()
                     stderr = readAllOf(process.errorStream)
                 } catch (_: InterruptedException) {
                     // cancelled
@@ -74,6 +81,9 @@ class GameGenerator {
             } catch (e: IOException) {
                 callback.gameGeneratorFailure(e, input)
                 return@submit
+            } catch (e: ExecutionException) {
+                callback.gameGeneratorFailure(e, input)
+                return@submit
             } catch (e: IllegalArgumentException) {
                 callback.gameGeneratorFailure(e, input)
                 return@submit
@@ -85,6 +95,7 @@ class GameGenerator {
 
     companion object {
         private const val TAG = "GameGenerator"
+        private const val MAX_ARG = 100000  // the limit is 128 KiB
         private const val PUZZLESGEN_EXECUTABLE = "libpuzzlesgen.so"
         private const val PUZZLES_LIBRARY = "libpuzzles.so"
         private val OBSOLETE_EXECUTABLES_IN_DATA_DIR =
