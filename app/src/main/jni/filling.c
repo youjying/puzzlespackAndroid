@@ -1499,11 +1499,12 @@ static char *interpret_move(const game_state *state, game_ui *ui,
             }
             if (!state->shared->clues[w*ty+tx])
                 ui->sel[w*ty+tx] = true;
-        }
 #ifdef ANDROID
-        ui->cur_x = tx;
-        ui->cur_y = ty;
-#else
+            ui->cur_x = tx;
+            ui->cur_y = ty;
+#endif
+        }
+#ifndef ANDROID
         ui->cur_visible = false;
 #endif
         return MOVE_UI_UPDATE;
